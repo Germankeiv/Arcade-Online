@@ -47,3 +47,16 @@ The anon key is intended for browser use. Never put a Supabase service-role key 
 3. **GermanKeiv Café:** expanded menu, recipes, customers, kitchen and décor upgrades, staff, and unlockable locations.
 
 All artwork and mechanics should remain original GermanKeiv creations.
+
+
+## Arcade content added
+
+The `games/` folder now contains the Party Arcade games (Imposter, Charades, Most Likely To, and This or That), the Audius + eligible Internet Archive Music Lounge, and two original games:
+- **Skyfall** — three original platform maps, checkpoints, timer, falls counter, and local best times.
+- **GermanKeiv Café** — customer orders, recipes, unlocks, upgrades, coins, and locally saved progress.
+
+The game pages use the winter/Christmas visual treatment and link back to the Online Hub, Party Arcade, Solo Arcade, and Music Lounge. The site tab icon is `favicon.svg`.
+
+### Important multiplayer note
+
+The room creation, joining, presence, movement, game selection, and ready state use Supabase. The imported Party Arcade games and the two new games currently launch as their own playable pages, but their in-game rounds/scores are not yet synchronized between separate room members. That requires a separate realtime game-state integration for each game.
