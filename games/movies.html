@@ -44,6 +44,16 @@ body{background:linear-gradient(180deg,#08090c,#050609 58%,#030405)!important;co
 @media(max-width:850px){.provider-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:430px){.provider-grid{grid-template-columns:1fr}}
 </style>
+<style id="inpage-provider-style">
+.embed-import{margin:24px 0;padding:17px;background:#111216;border:1px solid #34353d;border-radius:12px}
+.embed-import h2{margin:0 0 7px;font-size:18px}.embed-import p{margin:0 0 12px;color:#a9aab1;font-size:11px;line-height:1.6}
+.embed-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px}
+.embed-form input{min-width:0;padding:12px 14px;background:#08090c;color:#fff;border:1px solid #41424a;border-radius:8px}
+.embed-form button{background:#a50e26;border:0;border-radius:8px}
+.embed-help{font-size:10px!important;margin-top:10px!important}
+.embed-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000;display:block}
+@media(max-width:560px){.embed-form{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header class="top"><div class="brand">GERMANKEIV <span>ONLINE</span> · MOVIE LOUNGE</div><nav class="nav"><a href="../index.html">✦ HUB</a><a href="music.html">♫ MUSIC LOUNGE</a><a href="https://germankeiv.github.io/imposter-party-edittion/">PARTY ARCADE</a><a href="https://germankeiv.github.io/single-player-games/">SOLO ARCADE</a></nav></header>
@@ -51,6 +61,12 @@ body{background:linear-gradient(180deg,#08090c,#050609 58%,#030405)!important;co
 <main class="wrap">
 <div class="source-tabs" role="group" aria-label="Movie sources"><button type="button" class="active" data-source="archive">INTERNET ARCHIVE</button><button type="button" data-source="commons">WIKIMEDIA COMMONS</button><a class="provider-cta" href="https://tubitv.com/" target="_blank" rel="noopener">FREE WITH ADS · BROWSE TUBI ↗</a></div>
 <form class="toolbar" id="searchForm"><input id="query" maxlength="120" placeholder="Search movies, directors, or topics…" autocomplete="off"><select id="category"><option value="">All categories</option><option value="feature">Feature films</option><option value="animation">Animation & cartoons</option><option value="documentary">Documentaries</option><option value="short">Short films</option></select><button class="play" id="searchButton" type="submit">SEARCH MOVIES</button></form>
+<section class="embed-import" aria-labelledby="embedImportTitle">
+ <h2 id="embedImportTitle">WATCH FROM MORE VIDEO PROVIDERS</h2>
+ <p>Paste a public video link from YouTube, Vimeo, Dailymotion, TED, or a PeerTube server. If the publisher permits embedding, its official player can open right here in GermanKeiv.</p>
+ <form class="embed-form" id="embedForm"><input id="embedUrl" type="url" inputmode="url" placeholder="Paste a YouTube, Vimeo, Dailymotion, TED, or PeerTube video URL…" aria-label="Video URL" required><button type="submit">WATCH IN GERMANKEIV</button></form>
+ <p class="embed-help">GermanKeiv does not download or rehost these videos. Playback, ads, privacy, and availability are controlled by the original provider. Some videos block embedding; use the provider's official link in that case.</p>
+</section>
 <section class="provider-directory" aria-labelledby="providerTitle">
  <div class="section-head"><div><h2 id="providerTitle">MORE PLACES TO WATCH</h2><p>Official streaming services. Select a service to browse its own licensed catalog.</p></div></div>
  <div class="provider-grid">
@@ -70,11 +86,11 @@ body{background:linear-gradient(180deg,#08090c,#050609 58%,#030405)!important;co
 <div class="status" id="status" role="status" aria-live="polite">Connecting to the Internet Archive catalog…</div>
 <div class="note"><strong>Rights & playback note:</strong> Movie Lounge only lists items whose uploaded catalog metadata identifies a public-domain or reuse-permitting Creative Commons license (CC0, CC BY, or CC BY-SA). Each title keeps its source and license links visible. Internet Archive notes that license information is supplied by uploaders and may not always be accurate, so GermanKeiv does not claim to independently certify every film's rights. If a rights holder flags a title, it can be removed from the catalog. Videos stream from their archive host; GermanKeiv does not copy or rehost the movie files. <a href="https://help.archive.org/help/movies-and-videos-a-basic-guide/" target="_blank" rel="noopener">How Internet Archive handles movie rights</a>.</div>
 </main>
-<div class="modal" id="playerModal" role="dialog" aria-modal="true" aria-labelledby="playerTitle"><div class="player-shell"><div class="player-head"><h2 id="playerTitle">Now playing</h2><button class="close" id="closePlayer" type="button">CLOSE ✕</button></div><video id="video" controls playsinline preload="metadata"></video><div class="player-details"><span id="playerCredit"></span><span><a id="sourceLink" href="#" target="_blank" rel="noopener">Original archive item ↗</a> · <a id="licenseLink" href="#" target="_blank" rel="noopener">License details ↗</a></span></div></div></div>
+<div class="modal" id="playerModal" role="dialog" aria-modal="true" aria-labelledby="playerTitle"><div class="player-shell"><div class="player-head"><h2 id="playerTitle">Now playing</h2><button class="close" id="closePlayer" type="button">CLOSE ✕</button></div><div id="embedContainer" class="hidden"></div><video id="video" controls playsinline preload="metadata"></video><div class="player-details"><span id="playerCredit"></span><span><a id="sourceLink" href="#" target="_blank" rel="noopener">Original archive item ↗</a> · <a id="licenseLink" href="#" target="_blank" rel="noopener">License details ↗</a></span></div></div></div>
 <footer class="foot">GermanKeiv Movie Lounge · Open-license film discovery · <a href="music-credits.html">COPYRIGHT & MEDIA CREDITS</a> · <a href="mailto:germankeiv@gmail.com">SUPPORT</a></footer>
 <script>
 (()=> {
-const $=id=>document.getElementById(id),grid=$("movies"),status=$("status"),video=$("video");
+const $=id=>document.getElementById(id),grid=$("movies"),status=$("status"),video=$("video"),embedContainer=$("embedContainer");
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let currentItems=[],requestId=0,activeItem=null,currentSource="archive";
 const savedKey="gkMovieFavoritesV1",recentKey="gkMovieRecentV1";
@@ -195,14 +211,53 @@ async function discoverCommons(query="",category=""){
 }
 async function openPlayer(item){
  const b=$("playerTitle");b.textContent=item.title;
- $("playerCredit").textContent="Creator: "+(item.creator||"Not listed")+" · "+item.licenseLabel;
- $("sourceLink").href=item.sourceUrl;$("licenseLink").href=item.licenseUrl||item.sourceUrl;
- $("playerModal").classList.add("open");document.body.style.overflow="hidden";
- video.pause();video.removeAttribute("src");video.load();video.src=item.streamUrl;activeItem=item;
+ $("playerCredit").textContent=item.creditText||("Creator: "+(item.creator||"Not listed")+" · "+(item.licenseLabel||"Provider-hosted video"));
+ $("sourceLink").href=item.sourceUrl;$("sourceLink").textContent=item.sourceLabel||"Original provider page ↗";
+ $("licenseLink").href=item.licenseUrl||item.sourceUrl;$("licenseLink").textContent=item.licenseLabel?"License details ↗":"Provider terms ↗";
+ $("playerModal").classList.add("open");document.body.style.overflow="hidden";activeItem=item;
+ video.pause();video.removeAttribute("src");video.load();embedContainer.replaceChildren();embedContainer.classList.add("hidden");video.classList.remove("hidden");
+ if(item.embedUrl){
+  video.classList.add("hidden");
+  const frame=document.createElement("iframe");frame.className="embed-frame";frame.src=item.embedUrl;frame.title=item.title+" — official embedded player";
+  frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";frame.allowFullscreen=true;frame.referrerPolicy="strict-origin-when-cross-origin";
+  embedContainer.append(frame);embedContainer.classList.remove("hidden");
+ }else{
+  video.src=item.streamUrl;
+  try{await video.play()}catch(e){status.textContent="Press play in the video controls to start this film."}
+ }
  const recent=readSaved(recentKey).filter(x=>x!==item.identifier);recent.unshift(item.identifier);save(recentKey,recent.slice(0,30));
- try{await video.play()}catch(e){status.textContent="Press play in the video controls to start this film."}
 }
-function closePlayer(){video.pause();video.removeAttribute("src");video.load();$("playerModal").classList.remove("open");document.body.style.overflow="";activeItem=null}
+function closePlayer(){video.pause();video.removeAttribute("src");video.load();embedContainer.replaceChildren();embedContainer.classList.add("hidden");video.classList.remove("hidden");$("playerModal").classList.remove("open");document.body.style.overflow="";activeItem=null}
+function parseSupportedEmbed(raw){
+ let u;try{u=new URL(raw)}catch(e){throw Error("Enter a valid video URL.");}
+ if(u.protocol!=="https:")throw Error("Please use a secure HTTPS video link.");
+ const host=u.hostname.toLowerCase().replace(/^www\./,"");
+ let id="",src="",provider="",canonical="";
+ if(host==="youtube.com"||host==="m.youtube.com"||host==="youtube-nocookie.com"||host==="youtu.be"){
+  id=host==="youtu.be"?u.pathname.split("/").filter(Boolean)[0]:(u.pathname==="/watch"?u.searchParams.get("v"):u.pathname.match(/^\/(?:embed|shorts|live)\/([^/?]+)/)?.[1]);
+  if(!id||!/^[\w-]{6,20}$/.test(id))throw Error("That YouTube link does not contain a recognizable video ID.");
+  provider="YouTube";src="https://www.youtube-nocookie.com/embed/"+id;canonical="https://www.youtube.com/watch?v="+id;
+ }else if(host==="vimeo.com"||host==="player.vimeo.com"){
+  id=u.pathname.split("/").filter(Boolean).pop()||"";
+  if(!/^\d+$/.test(id))throw Error("That Vimeo link does not contain a recognizable video ID.");
+  provider="Vimeo";src="https://player.vimeo.com/video/"+id+(u.searchParams.get("h")?"?h="+encodeURIComponent(u.searchParams.get("h")):"");canonical="https://vimeo.com/"+id;
+ }else if(host==="dailymotion.com"||host==="dai.ly"||host==="geo.dailymotion.com"){
+  id=host==="dai.ly"?u.pathname.split("/").filter(Boolean)[0]:(u.pathname.match(/(?:video|embed\/video)\/([\w]+)/)?.[1]||u.searchParams.get("video"));
+  if(!id||!/^[\w]+$/.test(id))throw Error("That Dailymotion link does not contain a recognizable video ID.");
+  provider="Dailymotion";src="https://www.dailymotion.com/embed/video/"+id;canonical="https://www.dailymotion.com/video/"+id;
+ }else if(host==="ted.com"||host==="www.ted.com"){
+  const m=u.pathname.match(/\/talks\/([\w-]+)/);if(!m)throw Error("Paste a TED talk page URL.");
+  provider="TED";src="https://embed.ted.com/talks/"+m[1];canonical="https://www.ted.com/talks/"+m[1];
+ }else if(host==="peertube.tv"||host.endsWith(".peertube.tv")||u.pathname.includes("/videos/watch/")){
+  const m=u.pathname.match(/\/videos\/watch\/([\w-]+)/);if(!m)throw Error("Paste a PeerTube video page URL ending in /videos/watch/…");
+  provider="PeerTube";src=u.origin+"/videos/embed/"+m[1];canonical=u.origin+"/videos/watch/"+m[1];
+ }else{
+  throw Error("Supported providers: YouTube, Vimeo, Dailymotion, TED, and PeerTube. Other services remain in the provider links below.");
+ }
+ return {identifier:provider+":"+id,title:provider+" video",creator:"",year:"",runtime:"",licenseLabel:"Official "+provider+" player",sourceUrl:canonical,licenseUrl:canonical,embedUrl:src,sourceLabel:"Open on "+provider+" ↗",creditText:"Embedded from "+provider+". All video rights, ads, and playback are controlled by the provider and uploader."};
+}
+$("embedForm").addEventListener("submit",e=>{e.preventDefault();try{const item=parseSupportedEmbed($("embedUrl").value.trim());openPlayer(item);status.textContent="Loading the official "+item.sourceLabel.replace("Open on ","").replace(" ↗","")+" player. If embedding is disabled, open the provider link below the player."}catch(err){status.textContent=err.message}});
+
 $("closePlayer").addEventListener("click",closePlayer);
 $("playerModal").addEventListener("click",e=>{if(e.target===$("playerModal"))closePlayer()});
 window.addEventListener("keydown",e=>{if(e.key==="Escape")closePlayer()});
