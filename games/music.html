@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Unified Audius + licensed Internet Archive search -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b18">
+<title>Music Lounge — Party Arcade</title>
+<link rel="icon" href="favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#f4f7ff;font-family:Inter,system-ui,Segoe UI,sans-serif;background:#071629 url("christmas-winter.svg") center/cover fixed}body:before{content:"";position:fixed;inset:0;background:#061020b8;pointer-events:none}.wrap{position:relative;width:min(1120px,calc(100% - 30px));margin:auto}.top{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #ffffff30}.brand{font-weight:1000;letter-spacing:.13em}.nav{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid #ffffff35;background:#ffffff12;color:#fff;text-decoration:none;border-radius:12px;padding:10px 13px;font-size:10px;font-weight:950;cursor:pointer}.hero{text-align:center;padding:42px 0 24px}.hero small{color:#8cf5ed;letter-spacing:.28em;font-weight:950}.hero h1{font-size:clamp(40px,8vw,76px);letter-spacing:-.07em;margin:12px 0}.hero p{color:#c6d3ec;line-height:1.7;font-size:13px}.panel{border:1px solid #ffffff35;border-radius:24px;background:linear-gradient(145deg,#152a48ed,#090f20f5);padding:clamp(16px,3vw,28px);box-shadow:0 25px 80px #0009}.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:13px}.section-title h2{font-size:17px;margin:0}.hint{color:#aabbd7;font-size:11px;line-height:1.6;margin:10px 0 18px}.search{display:flex;gap:9px;flex-wrap:wrap}.music-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 20px;padding:6px;border:1px solid #ffffff24;border-radius:14px;background:#06102099}.music-tab{flex:1;min-width:100px;border:1px solid #ffffff24;border-radius:10px;padding:12px 10px;background:#ffffff0a;color:#c6d3ec;font-size:11px;font-weight:950;cursor:pointer}.music-tab.active{background:linear-gradient(100deg,#167d86,#6043a0);border-color:#83e8e2;color:#fff}.tab-panel[hidden]{display:none}.tab-panel select{flex:1;min-width:190px;border:1px solid #ffffff32;border-radius:11px;background:#060d1c;color:#fff;padding:14px;font:inherit}.music-tabs+.tab-panel{margin-top:0}.search input{flex:1;min-width:180px;border:1px solid #ffffff32;border-radius:11px;background:#060d1c;color:#fff;padding:14px;font:inherit;outline:none}.search input:focus{border-color:#8df6ee;box-shadow:0 0 0 3px #39d8d022}.search button,.primary{border:0;border-radius:11px;background:linear-gradient(100deg,#20a9ad,#8759d5);color:white;padding:12px 18px;font-weight:950;cursor:pointer}.search button:disabled{opacity:.6;cursor:wait}.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px;margin-top:18px}.track{min-width:0;border:1px solid #ffffff20;border-radius:15px;background:#071326d9;padding:11px;display:flex;flex-direction:column;gap:9px;transition:transform .16s,border-color .16s}.track:hover{transform:translateY(-2px);border-color:#79e9e2aa}.track img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#17243b}.track .name{font-size:13px;font-weight:900;line-height:1.35;overflow-wrap:anywhere}.track .artist{font-size:11px;color:#b9c9e2;overflow-wrap:anywhere}.track .meta{font-size:10px;color:#91a8c8}.track-actions{display:flex;gap:7px;margin-top:auto}.track-actions button{flex:1;border:1px solid #ffffff30;background:#ffffff10;color:#fff;border-radius:9px;padding:9px 7px;font-size:10px;font-weight:900;cursor:pointer}.track-actions button:first-child{background:linear-gradient(100deg,#167d86,#6043a0);border:0}.track-actions button:disabled{opacity:.5;cursor:wait}.player-panel{margin-top:24px;border:1px solid #71e8e155;border-radius:18px;background:linear-gradient(135deg,#081522f2,#12102af2);padding:16px;display:grid;grid-template-columns:84px 1fr;gap:15px;align-items:center}.player-panel img{width:84px;height:84px;object-fit:cover;border-radius:12px;background:#1b2a42}.now-label{font-size:9px;color:#8cf5ed;font-weight:950;letter-spacing:.2em}.now-title{font-size:16px;font-weight:950;margin:5px 0}.now-artist{font-size:11px;color:#b9c9e2}.audio-wrap{grid-column:1/-1}.audio-wrap audio{width:100%;height:42px}.player-empty{grid-column:1/-1;text-align:center;padding:15px;color:#bdcce5}.status{min-height:22px;color:#aabbd7;font-size:11px;margin-top:12px}.source-note{font-size:10px;color:#aabbd7;line-height:1.6;margin-top:14px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.ads{display:none;margin-top:18px;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ads.show{display:grid}.ad{border:1px solid #ffd47788;border-radius:16px;padding:16px;background:linear-gradient(135deg,#32224c,#102d46);box-shadow:0 12px 35px #0007}.ad small{color:#ffdb86;font-weight:950;letter-spacing:.18em}.ad h3{margin:8px 0}.ad p{font-size:11px;color:#c6d3e9;line-height:1.5}.ad a{display:inline-block;color:#fff;text-decoration:none;border:1px solid #ffffff55;border-radius:9px;padding:9px 12px;font-size:10px;font-weight:950}.foot{text-align:center;color:#a9b7d0;font-size:10px;padding:25px 0 35px}.empty{text-align:center;padding:28px;color:#aebed8;border:1px dashed #ffffff30;border-radius:14px;grid-column:1/-1}.queue-line{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#b9c9e2;font-size:11px;margin-top:9px}@media(max-width:650px){.top{align-items:flex-start;padding:13px 0;flex-direction:column}.ads.show{grid-template-columns:1fr}.player-panel{grid-template-columns:64px 1fr}.player-panel img{width:64px;height:64px}}
+</style>
+<style id="christmas-music-lounge-background">
+html,body{min-height:100%;background:#071629!important}
+body{background-image:linear-gradient(120deg,rgba(3,8,24,.34),rgba(4,10,28,.50)),url("https://images.pexels.com/photos/10674023/pexels-photo-10674023.jpeg?cs=srgb&dl=pexels-egorkomarov-10674023.jpg&fm=jpg")!important;background-size:cover!important;background-position:center 45%!important;background-attachment:fixed!important}
+.panel,.track-card,.result-card,.search-results{background-image:linear-gradient(145deg,rgba(5,13,30,.80),rgba(7,14,32,.84)),url("https://images.pexels.com/photos/10563400/pexels-photo-10563400.jpeg?cs=srgb&dl=pexels-lazarevkirill-10563400.jpg&fm=jpg")!important;background-size:cover!important;background-position:center!important;border-color:#d9f3ff55!important}
+</style><style id="gk-embedded-lounge-style">
+html[data-embed="1"],html[data-embed="1"] body{height:100%;min-height:100%;overflow:auto;background:#071629!important}
+html[data-embed="1"] body:before{display:none!important}
+html[data-embed="1"] .wrap{width:100%;max-width:none;margin:0;padding:8px}
+html[data-embed="1"] .top,html[data-embed="1"] .hero,html[data-embed="1"] .foot{display:none!important}
+html[data-embed="1"] main.panel{padding:10px;border-radius:13px;box-shadow:none}
+html[data-embed="1"] .music-tabs{margin:0 0 10px;padding:4px;gap:5px}
+html[data-embed="1"] .music-tab{min-width:0;padding:10px 5px;font-size:10px}
+html[data-embed="1"] .section-title{margin-bottom:8px}
+html[data-embed="1"] .section-title .btn{display:none}
+html[data-embed="1"] .hint{font-size:10px;margin:7px 0 10px}
+html[data-embed="1"] .search{gap:6px}
+html[data-embed="1"] .search input{min-width:0;padding:11px}
+html[data-embed="1"] .search button,html[data-embed="1"] .primary{padding:10px 12px}
+html[data-embed="1"] .results{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+html[data-embed="1"] .track{padding:8px;gap:6px}
+html[data-embed="1"] .track .name{font-size:11px}
+html[data-embed="1"] .track .artist,html[data-embed="1"] .track .meta{font-size:9px}
+html[data-embed="1"] .track-actions{gap:5px}
+html[data-embed="1"] .track-actions button{padding:8px 4px;font-size:9px}
+html[data-embed="1"] .player-panel{margin-top:12px;grid-template-columns:48px 1fr;padding:10px;gap:9px}
+html[data-embed="1"] .player-panel img{width:48px;height:48px}
+html[data-embed="1"] .now-title{font-size:13px}
+html[data-embed="1"] .audio-wrap audio{height:38px}
+html[data-embed="1"] .ads.show{grid-template-columns:1fr}
+html[data-embed="1"] .source-note{display:none}
+html[data-embed="1"] .queue-line{font-size:10px}
+</style>
+<style id="gk-online-winter-theme">
+:root{--bg:#07182f;--panel:#102b49;--panel2:#183c5e;--line:#9edbff55;--ink:#f4fbff;--muted:#bfd8ee;--cyan:#82edff;--pink:#ff9acb;--gold:#ffe6a0}
+html{background:#07182f!important}body{background:radial-gradient(ellipse at 50% 4%,#2d6b9c 0%,transparent 40%),radial-gradient(ellipse at 8% 60%,#246a8066,transparent 35%),linear-gradient(150deg,#07182f 0%,#102f52 52%,#17234c 100%)!important;background-attachment:fixed!important;color:#f4fbff!important}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff 99%,transparent),radial-gradient(2px 2px at 80px 110px,#d8f7ff 99%,transparent),radial-gradient(1.5px 1.5px at 140px 70px,#fff 99%,transparent);background-size:190px 170px;opacity:.48;animation:gkSnow 18s linear infinite!important}
+body:after{background:linear-gradient(180deg,#8edfff14,#06142c88)!important;opacity:.75}
+@keyframes gkSnow{to{background-position:0 170px,0 340px,0 510px}}
+#christmasPhotoBackdrop{opacity:.18!important;filter:saturate(.75) hue-rotate(155deg)!important}
+.panel,.page,.modal .terms,.modal .pa-card,.settings-panel,#gkLoungePanel{background:linear-gradient(145deg,#163b5deF,#0a1d36f5)!important;border-color:#a9e4ff55!important;box-shadow:0 24px 75px #020b1dbb!important;backdrop-filter:blur(14px)}
+button,.btn,.quiet-btn,.nav-btn,.primary,.secondary{transition:transform .18s,filter .18s,box-shadow .18s}
+button:hover,.btn:hover{filter:brightness(1.13);box-shadow:0 8px 24px #56c9ff30}
+.primary{background:linear-gradient(110deg,#167eaa,#5967c9)!important;color:white!important}
+.brand-mark{background:linear-gradient(145deg,#37bfe1,#7565d8)!important}
+.hero h1{background:linear-gradient(100deg,#fff 12%,#9deaff 54%,#ffcae8 95%)!important;background-clip:text!important;color:transparent!important}
+.online-site-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+.online-site-nav a{font-size:10px;font-weight:900;letter-spacing:.04em;color:#e9f8ff;text-decoration:none;padding:8px 10px;border:1px solid #b8eaff55;border-radius:10px;background:#071b35bb;white-space:nowrap}
+.online-site-nav a:hover{background:#23628a}
+@media(max-width:760px){.online-site-nav{position:fixed;z-index:100000;top:8px;left:8px;right:8px;justify-content:center;background:#06182ddd;border:1px solid #a9e4ff55;border-radius:13px;padding:5px;backdrop-filter:blur(12px)}.online-site-nav a{font-size:9px;padding:7px}.topbar,.top{padding-top:48px}}
+</style></head>
+<body><div class="wrap">
+<header class="top"><div class="brand">✦ PARTY ARCADE · MUSIC LOUNGE</div><nav class="nav"><a class="btn" href="../index.html">PARTY ARCADE</a><a class="btn" href="https://germankeiv.github.io/single-player-games/party-sets.html">PARTY SETS</a><a class="btn" href="https://germankeiv.github.io/single-player-games/">SOLO ARCADE ↗</a></nav></header>
+<section class="hero"><small>YOUR MUSIC · YOUR CHOICE</small><h1>THE MUSIC LOUNGE</h1><p>Find independent music and play it right here.<br>Search, choose a song, and let the music run while you explore.</p></section>
+<main class="panel">
+<div class="music-tabs" role="tablist" aria-label="Music Lounge sections">
+<button class="music-tab active" type="button" role="tab" aria-selected="true" data-tab="search">♫ SEARCH</button>
+<button class="music-tab" type="button" role="tab" aria-selected="false" data-tab="radio">📻 RADIO</button>
+<button class="music-tab" type="button" role="tab" aria-selected="false" data-tab="genre">🎧 GENRE MIX</button>
+</div>
+<section class="tab-panel" id="panel-search">
+<div class="section-title"><h2>♫ DISCOVER MUSIC</h2><span class="btn">AUDIUS + INTERNET ARCHIVE</span></div>
+<form class="search" id="searchForm"><input id="searchQuery" placeholder="Search songs, artists, or genres…" maxlength="160" autocomplete="off" required><button id="searchButton" type="submit">SEARCH MUSIC</button></form>
+<p class="hint">Search both music catalogs in one place. Up to 100 combined results can appear; each song shows its source. Internet Archive results are included only when an explicit eligible reuse license is listed.</p>
+</section>
+<section class="tab-panel" id="panel-radio" hidden>
+<div class="section-title"><h2>📻 RANDOM RADIO</h2><span class="btn">NONSTOP RANDOM MIX</span></div>
+<p class="hint">Let the lounge pick the music. Radio shuffles Audius's weekly trending tracks and keeps going with fresh picks. Search remains available for Internet Archive tracks.</p>
+<div class="actions"><button class="primary" id="radioStart" type="button">▶ START RANDOM RADIO</button><button class="btn" id="radioStop" type="button" hidden>■ STOP RADIO</button></div>
+</section>
+<section class="tab-panel" id="panel-genre" hidden>
+<div class="section-title"><h2>🎧 BUILD A GENRE MIX</h2><span class="btn">50 RANDOM TRACKS</span></div>
+<p class="hint">Choose a genre to build a shuffled playlist of up to 50 tracks from Audius's genre-specific weekly trending catalog.</p>
+<div class="search"><select id="genreSelect" aria-label="Choose a music genre"><option>Electronic</option><option>Hip-Hop/Rap</option><option>Pop</option><option>Rock</option><option>R&amp;B/Soul</option><option>Alternative</option><option>Classical</option><option>Country</option><option>Dancehall</option><option>Jazz</option><option>Latin</option><option>Metal</option><option>Reggae</option><option>Folk</option><option>World</option><option>House</option><option>Techno</option><option>Dubstep</option><option>Trance</option><option>Drum &amp; Bass</option></select><button id="genreGenerate" type="button">GENERATE 50-SONG MIX</button></div>
+</section>
+<div class="status" id="status" role="status" aria-live="polite">Ready to search. Try an artist, song title, or genre.</div>
+<div class="results" id="results"><div class="empty">Your search results will appear here.</div></div>
+<section class="player-panel" aria-label="Music player">
+<img id="currentArtwork" alt="" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=">
+<div><div class="now-label">NOW PLAYING</div><div class="now-title" id="currentTitle">Nothing playing yet</div><div class="now-artist" id="currentArtist">Choose a song from the search results.</div></div>
+<div class="audio-wrap"><audio id="audioPlayer" controls preload="none"></audio><div class="queue-line"><span id="queueCount">Queue: 0 tracks</span><button class="btn" id="clearQueue" type="button">CLEAR QUEUE</button></div></div>
+</section>
+<div class="source-note">Music is streamed directly from Audius or Internet Archive. Internet Archive results are filtered for explicit CC BY, CC BY-SA, CC0, or public-domain license metadata; check each item’s rights details. GermanKeiv audio promotions appear after every 200 songs. Skipping to another track counts the current song toward the ad break; no third-party ad slots are added.</div>
+<section class="ads" id="adBreak" aria-live="polite"><article class="ad"><small>GERMANKEIV AD · 01</small><h3>Need a solo challenge?</h3><p>Switch over to Solo Arcade for eight arcade games and high-score challenges.</p><a href="https://germankeiv.github.io/single-player-games/">PLAY SOLO ARCADE ↗</a></article><article class="ad"><small>GERMANKEIV AD · 02</small><h3>Game night instead?</h3><p>Grab your friends and try the party games together.</p><a href="https://germankeiv.github.io/imposter-party-edittion/">OPEN PARTY ARCADE ↗</a></article><div style="grid-column:1/-1;text-align:center"><button class="btn" id="replayAdBtn" type="button">▶ PLAY AD AUDIO</button> <button class="primary" id="continueBtn" type="button">CONTINUE LISTENING</button></div></section>
+</main><footer class="foot">Music Lounge · Powered by the Audius API · <a href="music-credits.html" style="color:#cceaff">MUSIC TERMS & CREDITS</a> · <a href="mailto:germankeiv@gmail.com" style="color:#cceaff">SUPPORT</a></footer></div>
+<script>(()=> {
+const embedMode=new URLSearchParams(location.search).get("embed")==="1";if(embedMode)document.documentElement.dataset.embed="1";
+const API="https://api.audius.co/v1", FALLBACK_API="https://discoveryprovider.audius.co/v1", APP_NAME="GermanKeivArcade";
+const $=id=>document.getElementById(id), results=$("results"),status=$("status"),audio=$("audioPlayer");
+if(embedMode){try{const k=new URLSearchParams(location.search).get("site")==="solo"?"soloArcadeSettingsV3":"partyArcadeSettingsV3";const p=JSON.parse(localStorage.getItem(k)||"{}");audio.volume=Math.max(0,Math.min(1,Number(p.music??45)/100))}catch(e){audio.volume=.45}}
+window.addEventListener("message",e=>{if(e.origin!==location.origin||!e.data)return;if(e.data.type==="gk-music-volume"){audio.volume=Math.max(0,Math.min(1,Number(e.data.volume)/100));return}if(e.data.type==="gk-music-stop")audio.pause()});
+let queue=[],finished=0,nextAdAt=200,adOpen=false,searchToken=0,activeTrack=null,currentTrackCounted=false,audiusFallbackUsed=false,activeTab="search",lastSearchResults=[],radioTracks=[],genreTracks=[],radioActive=false,radioSeen=new Set();
+const esc=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const artwork=t=>{
+ const a=t?.artwork;
+ if(typeof a==="string")return a;
+ if(a&&typeof a==="object")return a["480x480"]||a["1000x1000"]||a["150x150"]||a.url||"";
+ const p=t?.user?.profile_picture;
+ if(typeof p==="string")return p;
+ if(p&&typeof p==="object")return p["480x480"]||p["150x150"]||p.url||"";
+ return "";
+};
+const duration=t=>{const n=Number(t.duration)||0;return n?Math.floor(n/60)+":"+String(n%60).padStart(2,"0"):""};
+const placeholder="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=";
+function updateQueue(){$("queueCount").textContent="Queue: "+queue.length+" track"+(queue.length===1?"":"s")}
+const promoLines=["Hey! Looking for something fun to play with your friends?","Then come check out Party Arcade! Play awesome party games, challenge your friends, and see who comes out on top!","Don't wait around. Get your friends together and jump into Party Arcade today!","Original audio by GermanKeiv Audio and Services. For permission to use audio from this site, contact germankeiv@gmail.com."];
+let promoContext=null,promoNodes=[];
+function stopPromoAudio(){
+ if("speechSynthesis" in window)window.speechSynthesis.cancel();
+ promoNodes.forEach(node=>{try{node.stop()}catch(e){}});
+ promoNodes=[];if(promoContext){try{promoContext.close()}catch(e){}promoContext=null}
+}
+function startPromoMusic(){
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+ try{
+  promoContext=new AC();const ctx=promoContext;ctx.resume();
+  const master=ctx.createGain();master.gain.value=0.055;master.connect(ctx.destination);
+  const notes=[523.25,659.25,783.99,1046.5,783.99,659.25,587.33,698.46];
+  for(let i=0;i<128;i++){
+   const start=ctx.currentTime+i*0.22,osc=ctx.createOscillator(),gain=ctx.createGain();
+   osc.type="triangle";osc.frequency.value=notes[i%notes.length];gain.gain.setValueAtTime(0.0001,start);gain.gain.exponentialRampToValueAtTime(0.16,start+0.018);gain.gain.exponentialRampToValueAtTime(0.0001,start+0.19);
+   osc.connect(gain);gain.connect(master);osc.start(start);osc.stop(start+0.2);promoNodes.push(osc);
+  }
+  for(let i=0;i<32;i++){
+   const start=ctx.currentTime+i*0.88,osc=ctx.createOscillator(),gain=ctx.createGain();
+   osc.type="sine";osc.frequency.setValueAtTime(95,start);osc.frequency.exponentialRampToValueAtTime(42,start+0.18);gain.gain.setValueAtTime(0.0001,start);gain.gain.exponentialRampToValueAtTime(0.5,start+0.008);gain.gain.exponentialRampToValueAtTime(0.0001,start+0.2);
+   osc.connect(gain);gain.connect(master);osc.start(start);osc.stop(start+0.21);promoNodes.push(osc);
+  }
+ }catch(e){promoContext=null}
+}
+function playPromoAudio(){
+ stopPromoAudio();startPromoMusic();
+ if(!("speechSynthesis" in window)){status.textContent="This browser does not support spoken ad playback. The ad text is shown above.";return}
+ let index=0;
+ const speakNext=()=>{
+  if(!adOpen||index>=promoLines.length)return;
+  const u=new SpeechSynthesisUtterance(promoLines[index++]);u.rate=index===4?1.28:1.04;u.pitch=1.06;u.volume=1;
+  u.onend=()=>{if(index<promoLines.length)speakNext();else stopPromoAudio()};
+  u.onerror=()=>{if(index<promoLines.length)speakNext();else stopPromoAudio()};
+  window.speechSynthesis.speak(u);
+ };
+ speakNext();
+}
+function showAd(){if(adOpen)return;adOpen=true;audio.pause();$("adBreak").classList.add("show");playPromoAudio();$("continueBtn").focus()}
+$("replayAdBtn").addEventListener("click",playPromoAudio);
+function completed(){if(adOpen||currentTrackCounted)return;currentTrackCounted=true;if(++finished>=nextAdAt)showAd()}
+async function fetchTimed(url,options={},ms=12000){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),ms);
+ try{return await fetch(url,{...options,signal:controller.signal})}
+ finally{clearTimeout(timer)}
+}
+async function playTrack(t){
+ if(!t?.id){status.textContent="This track is missing a playable ID.";return}
+ if(activeTrack&&!currentTrackCounted)completed();
+ currentTrackCounted=false;activeTrack=t;audiusFallbackUsed=false;
+ $("currentArtwork").src=artwork(t)||placeholder;
+ $("currentTitle").textContent=t.title||"Untitled track";
+ $("currentArtist").textContent=(t.artist||t.user?.name||t.artist_name||"Unknown artist")+" · "+t.source;
+ status.textContent="Connecting to "+t.source+"…";
+ audio.pause();audio.removeAttribute("src");audio.load();
+ audio.src=t.source==="Audius"?API+"/tracks/"+encodeURIComponent(t.id)+"/stream?app_name="+encodeURIComponent(APP_NAME):t.streamUrl;
+ audio.load();
+ try{await audio.play();status.textContent="Connecting to "+t.source+"…"}
+ catch(e){
+  const reason=e?.name==="NotAllowedError"?"Your browser blocked automatic playback. Press PLAY in the audio controls.":e?.name==="NotSupportedError"?"This track format is not supported by your browser.":(e?.message||"The browser could not start this track.");
+  status.textContent=reason+" Try another result if it still won't play.";
+ }
+}
+function addQueue(t){queue.push(t);updateQueue();status.textContent="Added to queue: "+(t.title||"Untitled track")}
+function renderTracks(tracks){
+ results.replaceChildren();
+ if(!tracks.length){results.innerHTML='<div class="empty">No playable tracks found. Try another search or artist.</div>';return}
+ tracks.slice(0,100).forEach(t=>{
+  const card=document.createElement("article");card.className="track";
+  const art=artwork(t)||placeholder;
+  card.innerHTML='<img loading="lazy" alt="" src="'+esc(art)+'"><div class="name">'+esc(t.title||"Untitled track")+'</div><div class="artist">'+esc(t.artist||t.user?.name||t.artist_name||"Unknown artist")+'</div><div class="meta"><strong>'+esc(t.source)+'</strong> · '+esc(t.genre||t.licenseLabel||"Music")+(duration(t)?" · "+duration(t):"")+'</div><div class="track-actions"><button type="button" data-play>▶ PLAY</button><button type="button" data-queue>＋ QUEUE</button></div>';
+  card.querySelector("[data-play]").addEventListener("click",()=>{
+   const list=activeTab==="radio"?radioTracks:activeTab==="genre"?genreTracks:null;
+   if(list){const index=list.indexOf(t);if(index>=0)queue=list.slice(index+1)}
+   else{radioActive=false;queue=[];$("radioStop").hidden=true}
+   updateQueue();playTrack(t)
+  });
+  card.querySelector("[data-queue]").addEventListener("click",()=>addQueue(t));
+  card.querySelector("img").addEventListener("error",e=>{e.currentTarget.src=placeholder});
+  results.append(card)
+ })
+}
+function allowedLicense(u){
+ const s=String(u||"").toLowerCase();
+ if(!s||s.includes("by-nc")||s.includes("by-nd")||s.includes("sampling")||s.includes("allrightsreserved"))return false;
+ return s.includes("creativecommons.org/licenses/by/")||s.includes("creativecommons.org/licenses/by-sa/")||s.includes("creativecommons.org/publicdomain/zero/")||s.includes("creativecommons.org/publicdomain/mark/")||s.includes("creativecommons.org/licenses/zero/")||s.includes("creativecommons.org/licenses/publicdomain/")
+}
+function licenseName(u){const s=String(u||"").toLowerCase();return s.includes("publicdomain")||s.includes("/zero/")?"Public domain / CC0":s.includes("by-sa")?"CC BY-SA":"CC BY"}
+async function searchAudius(q){
+ const u=API+"/tracks/search?query="+encodeURIComponent(q)+"&limit=50&offset=0&sort_method=relevant&app_name="+encodeURIComponent(APP_NAME);
+ const r=await fetchTimed(u,{headers:{Accept:"application/json"}},10000);
+ if(!r.ok)throw Error("Audius search returned HTTP "+r.status);
+ const p=await r.json();
+ return (Array.isArray(p.data)?p.data:[]).filter(t=>t.is_streamable!==false).map(t=>({...t,artwork:artwork(t),source:"Audius",artist:t.user?.name||t.artist_name||"Unknown artist"}))
+}
+async function searchArchive(q){
+ const safe=q.replace(/[+\-&|!(){}\[\]^"~*?:\\/]/g," ").replace(/\s+/g," ").trim();
+ if(!safe)return [];
+ const lucene='mediatype:audio AND licenseurl:http* AND (title:"'+safe+'" OR creator:"'+safe+'")';
+ const params=new URLSearchParams({q:lucene,rows:"30",page:"1",output:"json"});
+ ["identifier","title","creator","licenseurl"].forEach(v=>params.append("fl[]",v));
+ const r=await fetchTimed("https://archive.org/advancedsearch.php?"+params.toString(),{headers:{Accept:"application/json"}},12000);
+ if(!r.ok)throw Error("Internet Archive search returned HTTP "+r.status);
+ const p=await r.json(),docs=(p.response?.docs||[]).slice(0,30),found=[];
+ let cursor=0;
+ async function worker(){
+  while(cursor<docs.length){
+   const item=docs[cursor++];
+   try{
+    const mr=await fetchTimed("https://archive.org/metadata/"+encodeURIComponent(item.identifier),{headers:{Accept:"application/json"}},10000);
+    if(!mr.ok)continue;
+    const meta=await mr.json(),license=meta.metadata?.licenseurl||item.licenseurl||"";
+    if(!allowedLicense(license))continue;
+    const files=(meta.files||[]).filter(f=>/\.(mp3|ogg|oga|m4a|opus|wav)$/i.test(f.name||"")&&!/thumb|spectrogram/i.test(f.name||""));
+    files.sort((a,b)=>{const rank=f=>/\.mp3$/i.test(f.name)?0:/\.ogg$/i.test(f.name)?1:/\.m4a$/i.test(f.name)?2:3;return rank(a)-rank(b)});
+    if(!files.length)continue;
+    const file=files[0],id=item.identifier;
+    found.push({id:"ia:"+id+":"+file.name,title:meta.metadata?.title||item.title||id,artist:meta.metadata?.creator||item.creator||"Internet Archive contributor",source:"Internet Archive",streamUrl:"https://archive.org/download/"+encodeURIComponent(id)+"/"+file.name.split("/").map(encodeURIComponent).join("/"),licenseLabel:licenseName(license),licenseUrl:license});
+   }catch(e){}
+  }
+ }
+ await Promise.all(Array.from({length:Math.min(6,docs.length)},worker));
+ return found
+}
+function shuffleTracks(items){
+ const a=items.slice();
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a
+}
+async function getTrendingTracks(genre=""){
+ const params=new URLSearchParams({time:"week",limit:"100",app_name:APP_NAME});
+ if(genre)params.set("genre",genre);
+ const r=await fetchTimed(API+"/tracks/trending?"+params.toString(),{headers:{Accept:"application/json"}},12000);
+ if(!r.ok)throw Error("Audius radio request returned HTTP "+r.status);
+ const p=await r.json();
+ return (Array.isArray(p.data)?p.data:[]).filter(t=>t.is_streamable!==false).map(t=>({...t,artwork:artwork(t),source:"Audius",artist:t.user?.name||t.artist_name||"Unknown artist"}))
+}
+async function refillRadio(autoPlay=true){
+ let picks=shuffleTracks(await getTrendingTracks());
+ let fresh=picks.filter(t=>!radioSeen.has(String(t.id)));
+ if(fresh.length<10){radioSeen.clear();fresh=picks}
+ const batch=fresh.slice(0,50);
+ if(!batch.length)throw Error("Audius did not return any streamable radio tracks.");
+ batch.forEach(t=>radioSeen.add(String(t.id)));
+ radioTracks=batch;queue=batch.slice(1);updateQueue();
+ if(activeTab==="radio")renderTracks(batch);
+ if(autoPlay)await playTrack(batch[0]);
+}
+async function startRadio(){
+ const b=$("radioStart");b.disabled=true;b.textContent="FINDING RANDOM TRACKS…";
+ radioActive=true;radioSeen.clear();
+ try{await refillRadio(true);$("radioStop").hidden=false;status.textContent="Random Radio is playing. "+radioTracks.length+" shuffled tracks loaded."}
+ catch(e){radioActive=false;status.textContent="Radio could not load: "+(e.message||"Please try again.");$("radioStop").hidden=true}
+ finally{b.disabled=false;b.textContent="▶ START RANDOM RADIO"}
+}
+function stopRadio(){
+ radioActive=false;queue=[];updateQueue();audio.pause();$("radioStop").hidden=true;status.textContent="Random Radio stopped."
+}
+async function generateGenreMix(){
+ const genre=$("genreSelect").value,b=$("genreGenerate");b.disabled=true;b.textContent="BUILDING MIX…";
+ try{
+  const picks=shuffleTracks(await getTrendingTracks(genre)).slice(0,50);
+  if(!picks.length)throw Error("No streamable tracks were returned for this genre.");
+  radioActive=false;$("radioStop").hidden=true;genreTracks=picks;queue=picks.slice(1);updateQueue();
+  renderTracks(picks);
+  status.textContent="Generated a random "+picks.length+"-track "+genre+" mix. Playing the first track now.";
+  await playTrack(picks[0]);
+ }catch(e){status.textContent="Could not build that genre mix: "+(e.message||"Please try another genre.")}
+ finally{b.disabled=false;b.textContent="GENERATE 50-SONG MIX"}
+}
+async function searchTracks(q){
+ const token=++searchToken,b=$("searchButton");b.disabled=true;b.textContent="SEARCHING…";
+ status.textContent="Searching Audius first; Internet Archive will load separately…";
+ results.innerHTML='<div class="empty">Searching Audius…</div>';
+ let audiusCount=0,archiveCount=0,archiveDone=false,errors=[],aResults=[],iResults=[];
+ const paint=()=>{
+  if(token!==searchToken)return;
+  const current=[...aResults,...iResults];
+  lastSearchResults=current.slice(0,100);
+  if(activeTab==="search")renderTracks(lastSearchResults);
+  status.textContent=current.length+" results for “"+q+"” · "+audiusCount+" Audius · "+archiveCount+" Internet Archive"+(errors.length?" · "+errors.join("; "):"")+(archiveDone?"":" · Internet Archive still searching");
+ };
+ const a=searchAudius(q).then(items=>{if(token!==searchToken)return;audiusCount=items.length;aResults=items;paint()}).catch(e=>{if(token!==searchToken)return;errors.push("Audius: "+(e.name==="AbortError"?"timed out":e.message));paint()});
+ const i=searchArchive(q).then(items=>{if(token!==searchToken)return;archiveCount=items.length;archiveDone=true;iResults=items;paint()}).catch(e=>{if(token!==searchToken)return;archiveCount=0;archiveDone=true;errors.push("Internet Archive: "+(e.name==="AbortError"?"timed out":e.message));paint()});
+ await Promise.allSettled([a,i]);
+ if(token===searchToken){b.disabled=false;b.textContent="SEARCH MUSIC";paint()}
+}
+$("searchForm").addEventListener("submit",e=>{e.preventDefault();const q=$("searchQuery").value.trim();if(q)searchTracks(q)});
+audio.addEventListener("playing",()=>{if(activeTrack)status.textContent="Now playing: "+(activeTrack.title||"selected track")+" · "+activeTrack.source});
+audio.addEventListener("waiting",()=>{if(activeTrack)status.textContent="Buffering "+(activeTrack.title||"track")+"…"});
+audio.addEventListener("stalled",()=>{if(activeTrack)status.textContent="The stream paused while loading. Check your connection or try another track."});
+audio.addEventListener("error",()=>{
+ const failedTrack=activeTrack,c=audio.error?.code;
+ const detail=c===2?"Network error while requesting the audio stream.":c===3?"The audio data could not be decoded.":c===4?"The provider returned an unsupported or unavailable audio format.":"The provider could not deliver this track.";
+ if(failedTrack?.source==="Audius"&&!audiusFallbackUsed){
+  audiusFallbackUsed=true;
+  status.textContent=detail+" Switching to Audius's backup stream…";
+  audio.src=FALLBACK_API+"/tracks/"+encodeURIComponent(failedTrack.id)+"/stream?app_name="+encodeURIComponent(APP_NAME);
+  audio.load();
+  audio.play().then(()=>{
+   if(activeTrack===failedTrack)status.textContent="Now playing: "+(failedTrack.title||"selected track")+" · Audius backup";
+  }).catch(e=>{
+   if(activeTrack===failedTrack)status.textContent="Audius's backup stream could not start ("+(e?.name||"playback error")+"). Try another track or use the audio PLAY control.";
+  });
+ }else if(activeTrack===failedTrack){
+  status.textContent=detail+" Try another result. If every track fails, the provider may be temporarily unavailable.";
+ }
+});
+audio.addEventListener("ended",()=>{
+ completed();if(adOpen)return;
+ if(queue.length){const t=queue.shift();updateQueue();playTrack(t);return}
+ if(radioActive)refillRadio(true).catch(e=>{radioActive=false;$("radioStop").hidden=true;status.textContent="Radio paused: "+(e.message||"Unable to load more tracks.")})
+ });
+$("clearQueue").addEventListener("click",()=>{queue=[];updateQueue();status.textContent="Queue cleared."});
+$("continueBtn").addEventListener("click",()=>{
+ stopPromoAudio();adOpen=false;finished=0;nextAdAt=200;$("adBreak").classList.remove("show");
+ if(queue.length){const t=queue.shift();updateQueue();playTrack(t)}
+ else if(radioActive)refillRadio(true).catch(e=>{radioActive=false;$("radioStop").hidden=true;status.textContent="Radio paused: "+(e.message||"Unable to load more tracks.")})
+ });
+document.querySelectorAll("[data-tab]").forEach(button=>button.addEventListener("click",()=>{
+ activeTab=button.dataset.tab;
+ document.querySelectorAll("[data-tab]").forEach(tab=>{const on=tab===button;tab.classList.toggle("active",on);tab.setAttribute("aria-selected",String(on))});
+ $("panel-search").hidden=activeTab!=="search";$("panel-radio").hidden=activeTab!=="radio";$("panel-genre").hidden=activeTab!=="genre";
+ if(activeTab==="search"){if(lastSearchResults.length)renderTracks(lastSearchResults);else results.innerHTML='<div class="empty">Search for a song, artist, or genre to get started.</div>'}
+ if(activeTab==="radio"){if(radioTracks.length)renderTracks(radioTracks);else results.innerHTML='<div class="empty">Press START RANDOM RADIO to let the music play.</div>'}
+ if(activeTab==="genre"){if(genreTracks.length)renderTracks(genreTracks);else results.innerHTML='<div class="empty">Choose a genre and generate your 50-song mix.</div>'}
+ }));
+ $("radioStart").addEventListener("click",startRadio);
+ $("radioStop").addEventListener("click",stopRadio);
+ $("genreGenerate").addEventListener("click",generateGenreMix);
+ updateQueue()
+})();</script><script id="gk-online-site-nav">
+(()=>{const nav=document.createElement('nav');nav.className='online-site-nav';nav.setAttribute('aria-label','GermanKeiv sites');nav.innerHTML='<a href="../index.html">✦ ONLINE HUB</a><a href="https://germankeiv.github.io/imposter-party-edittion/">PARTY ARCADE</a><a href="https://germankeiv.github.io/single-player-games/">SOLO ARCADE</a><a href="music.html">♫ MUSIC LOUNGE</a>';const head=document.querySelector('.topbar,.top');if(head){const target=head.querySelector('.top-right,.top-actions');(target||head).append(nav)}else document.body.append(nav)})();
+</script></body></html>
