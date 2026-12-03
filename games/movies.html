@@ -284,7 +284,7 @@ async function discover(query="",category=""){
  currentSource="commons";await discoverSingle(query,category);const commonsItems=currentItems.slice();
  const merged=[...archiveItems,...commonsItems];const seen=new Set();currentItems=merged.filter(x=>{const k=x.sourceUrl||x.identifier;if(seen.has(k))return false;seen.add(k);return true;});
  currentSource="all";render(currentItems,!!(query||category));$("count").textContent=currentItems.length+" movies · all catalogs";
- if(!query&&!category){$("sectionTitle").textContent="POPULAR MOVIES";status.textContent="Showing movies from Internet Archive and Wikimedia Commons together. Your recent watches are saved on this device.";}else status.textContent=currentItems.length+" results across all connected catalogs.
+ if(!query&&!category){$("sectionTitle").textContent="POPULAR MOVIES";status.textContent="Showing movies from Internet Archive and Wikimedia Commons together. Your recent watches are saved on this device.";}else status.textContent=currentItems.length+" results across all connected catalogs.";
  button.disabled=false;button.textContent="SEARCH EVERYTHING";
 }
 $("searchButton").textContent="SEARCH EVERYTHING";
