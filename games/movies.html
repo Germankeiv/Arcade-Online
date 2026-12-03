@@ -9,13 +9,37 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0,#243b70 0,transparent 38%),radial-gradient(ellipse at 90% 20%,#472b68 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,Segoe UI,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer;border:1px solid #52628b;background:#202c50;color:white;border-radius:12px;padding:11px 15px;font-weight:800;transition:.2s}button:hover{transform:translateY(-2px);background:#2d3d69}button:disabled{opacity:.5;cursor:wait;transform:none}a{color:#bdefff}.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px clamp(14px,4vw,54px);background:#080e20df;border-bottom:1px solid #ffffff18;backdrop-filter:blur(16px)}.brand{font-size:14px;font-weight:1000;letter-spacing:.12em}.brand span{color:var(--cyan)}.nav{display:flex;gap:7px;flex-wrap:wrap}.nav a{font-size:10px;font-weight:900;letter-spacing:.06em;text-decoration:none;color:#eaf8ff;padding:9px 11px;border:1px solid #8bc7e044;border-radius:10px;background:#142447}.hero{padding:52px clamp(18px,6vw,80px) 34px;max-width:1440px;margin:auto}.eyebrow{color:var(--cyan);font-size:11px;font-weight:950;letter-spacing:.2em}.hero h1{font-size:clamp(38px,7vw,76px);line-height:.98;letter-spacing:-.055em;margin:13px 0;background:linear-gradient(100deg,#fff 15%,#9ceeff 52%,#c3a4ff 88%);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:660px;line-height:1.65;margin:0}.hero-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.chip{border:1px solid #8bb5ee44;background:#18274a;border-radius:99px;padding:7px 11px;color:#d5e6ff;font-size:11px;font-weight:800}.wrap{max-width:1440px;margin:auto;padding:0 clamp(14px,4vw,54px) 64px}.toolbar{display:grid;grid-template-columns:minmax(180px,1fr) 180px auto;gap:10px;padding:14px;background:#101a34d9;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 60px #0004}.toolbar input,.toolbar select{min-width:0;width:100%;padding:13px 14px;border-radius:11px;border:1px solid #3b4a70;background:#0b142b;color:white;outline:none}.toolbar input:focus,.toolbar select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #75e7f522}.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:32px 0 14px}.section-head h2{font-size:20px;margin:0;letter-spacing:-.02em}.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}.count{font-size:11px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.movie{overflow:hidden;border:1px solid #344365;background:linear-gradient(160deg,#192748,#10182e);border-radius:16px;min-width:0;box-shadow:0 12px 32px #0003;transition:.2s}.movie:hover{transform:translateY(-4px);border-color:#75e7f588;box-shadow:0 18px 40px #0006}.poster{height:230px;background:linear-gradient(140deg,#263a66,#10182e);position:relative;overflow:hidden}.poster img{width:100%;height:100%;object-fit:cover;display:block}.poster .fallback{position:absolute;inset:0;display:grid;place-items:center;padding:18px;text-align:center;font-weight:950;font-size:20px;letter-spacing:-.03em;background:radial-gradient(circle at 70% 20%,#8b70c9,#203a65 45%,#0c142a)}.poster .fallback[hidden]{display:none}.license{position:absolute;top:9px;left:9px;max-width:calc(100% - 18px);font-size:9px;font-weight:950;letter-spacing:.04em;padding:6px 8px;border-radius:99px;background:#061225dd;border:1px solid #8bdff077;color:#c9faff}.movie-info{padding:12px}.movie h3{font-size:14px;line-height:1.3;margin:0 0 6px}.meta{font-size:10px;color:#aebddd;line-height:1.5;min-height:30px}.creator{font-size:10px;color:#d3def5;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.movie-actions{display:flex;gap:7px;margin-top:12px}.movie-actions button{flex:1;padding:9px 7px;font-size:10px}.play{background:linear-gradient(110deg,#5264d9,#9b5ed0);border:0}.empty{grid-column:1/-1;text-align:center;padding:34px 18px;border:1px dashed #53658a;border-radius:16px;color:var(--muted);background:#101a34aa}.status{color:var(--muted);font-size:12px;min-height:20px;margin:14px 2px}.note{margin-top:26px;padding:15px 17px;border:1px solid #796e4b77;border-radius:14px;background:#302a1a66;color:#d7d0b8;font-size:11px;line-height:1.6}.note strong{color:#ffe2a1}.modal{position:fixed;z-index:100;inset:0;background:#030713ed;display:none;place-items:center;padding:16px}.modal.open{display:grid}.player-shell{width:min(1100px,100%);max-height:94vh;overflow:auto;background:#0e1730;border:1px solid #53648d;border-radius:20px;box-shadow:0 30px 100px #000b;padding:16px}.player-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.player-head h2{font-size:17px;margin:0}.player-shell video{width:100%;max-height:68vh;background:#000;border-radius:12px}.player-details{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:12px;line-height:1.5}.player-details a{color:#aeeaff}.close{background:#2a3150}.foot{text-align:center;padding:24px;color:#8392b6;font-size:10px;border-top:1px solid #ffffff16}.hidden{display:none!important}
 @media(max-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:800px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.toolbar{grid-template-columns:1fr 150px}.toolbar button{grid-column:1/-1}.poster{height:210px}}@media(max-width:560px){.top{align-items:flex-start;flex-direction:column}.nav{width:100%}.nav a{flex:1;text-align:center;font-size:9px;padding:8px 5px}.hero{padding-top:35px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.poster{height:190px}.movie-info{padding:10px}.movie h3{font-size:13px}.toolbar{grid-template-columns:1fr}.toolbar button{grid-column:auto}.section-head h2{font-size:18px}}
 </style>
+<style id="netflix-refresh">
+:root{--bg:#050609;--panel:#111216;--line:#292a30;--muted:#a5a7b0;--text:#f7f7f8;--cyan:#ddd;--violet:#c51d32}
+body{background:linear-gradient(180deg,#08090c,#050609 58%,#030405)!important;color:#f7f7f8}
+.top{background:#08090bea;border-bottom:1px solid #ffffff14}.brand span{color:#e11d35}
+.nav a{background:#17181d;border-color:#33353c;color:#f3f3f3}
+.hero{max-width:1500px;padding-top:60px;position:relative}.hero:before{content:"";position:absolute;inset:0 0 0 36%;z-index:-1;background:radial-gradient(ellipse at 70% 35%,#68192355,transparent 62%)}
+.hero h1{background:linear-gradient(100deg,#fff 10%,#dedee2 60%,#e44a5d 100%);-webkit-background-clip:text;background-clip:text}
+.hero p{color:#b7b8bf}.chip{background:#17181d;border-color:#34353d;color:#dedee3}
+.wrap{max-width:1500px}.toolbar{background:#111216;border-color:#292a30;box-shadow:0 18px 48px #0009}
+.toolbar input,.toolbar select{background:#08090c;border-color:#34353d}button{background:#222329;border-color:#3b3c44}
+.play{background:linear-gradient(110deg,#a50e26,#e12b43)!important;border:0}
+.grid{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 18px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#444 #111}
+.movie{flex:0 0 190px;scroll-snap-align:start;background:#141519;border:1px solid #2c2d33;border-radius:9px;box-shadow:0 12px 26px #0008}
+.movie:hover{transform:scale(1.035);border-color:#777;box-shadow:0 18px 38px #000b;z-index:2}
+.poster{height:270px;background:#1a1b20}.poster .fallback{background:linear-gradient(145deg,#35363e,#111216)}
+.empty{min-width:100%;background:#111216;border-color:#383941}.status{color:#aaa}
+.modal{background:#000e}.player-shell{background:#111216;border-color:#383941}
+.source-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.source-tabs button{border-radius:7px;padding:10px 14px;font-size:11px;letter-spacing:.04em}
+.source-tabs button.active{background:#a50e26;border-color:#d82a43}
+.provider-cta{margin-left:auto;text-decoration:none;color:#fff;background:#27282e;border:1px solid #55565d;padding:10px 13px;border-radius:7px;font-size:10px;font-weight:900}
+@media(max-width:560px){.hero{padding-top:40px}.movie{flex-basis:155px}.poster{height:220px}.provider-cta{margin-left:0}}
+</style>
 </head>
 <body>
 <header class="top"><div class="brand">GERMANKEIV <span>ONLINE</span> · MOVIE LOUNGE</div><nav class="nav"><a href="../index.html">✦ HUB</a><a href="music.html">♫ MUSIC LOUNGE</a><a href="https://germankeiv.github.io/imposter-party-edittion/">PARTY ARCADE</a><a href="https://germankeiv.github.io/single-player-games/">SOLO ARCADE</a></nav></header>
 <section class="hero"><div class="eyebrow">YOUR NEXT MOVIE NIGHT STARTS HERE</div><h1>THE MOVIE<br>LOUNGE</h1><p>Explore classic films and independently released movies that are marked for reuse. Pick a title, open the player, and watch right here without leaving GermanKeiv.</p><div class="hero-meta"><span class="chip">🎬 IN-BROWSER PLAYER</span><span class="chip">✦ PUBLIC-DOMAIN & OPEN-LICENSE TITLES</span><span class="chip">♡ SAVE FAVORITES</span></div></section>
 <main class="wrap">
+<div class="source-tabs" role="group" aria-label="Movie sources"><button type="button" class="active" data-source="archive">INTERNET ARCHIVE</button><button type="button" data-source="commons">WIKIMEDIA COMMONS</button><a class="provider-cta" href="https://tubitv.com/" target="_blank" rel="noopener">FREE WITH ADS · BROWSE TUBI ↗</a></div>
 <form class="toolbar" id="searchForm"><input id="query" maxlength="120" placeholder="Search movies, directors, or topics…" autocomplete="off"><select id="category"><option value="">All categories</option><option value="feature">Feature films</option><option value="animation">Animation & cartoons</option><option value="documentary">Documentaries</option><option value="short">Short films</option></select><button class="play" id="searchButton" type="submit">SEARCH MOVIES</button></form>
-<div class="section-head"><div><h2 id="sectionTitle">FEATURED OPEN-LICENSE FILMS</h2><p>Titles are discovered from Internet Archive's public catalog.</p></div><span class="count" id="count">Loading collection…</span></div>
+<div class="section-head"><div><h2 id="sectionTitle">FEATURED OPEN-LICENSE FILMS</h2><p>Switch between two open-media catalogs. Tubi is available as an official external, ad-supported service.</p></div><span class="count" id="count">Loading collection…</span></div>
 <div class="grid" id="movies"><div class="empty">Loading films with public-domain or open Creative Commons license labels…</div></div>
 <div class="status" id="status" role="status" aria-live="polite">Connecting to the Internet Archive catalog…</div>
 <div class="note"><strong>Rights & playback note:</strong> Movie Lounge only lists items whose uploaded catalog metadata identifies a public-domain or reuse-permitting Creative Commons license (CC0, CC BY, or CC BY-SA). Each title keeps its source and license links visible. Internet Archive notes that license information is supplied by uploaders and may not always be accurate, so GermanKeiv does not claim to independently certify every film's rights. If a rights holder flags a title, it can be removed from the catalog. Videos stream from their archive host; GermanKeiv does not copy or rehost the movie files. <a href="https://help.archive.org/help/movies-and-videos-a-basic-guide/" target="_blank" rel="noopener">How Internet Archive handles movie rights</a>.</div>
@@ -26,7 +50,7 @@
 (()=> {
 const $=id=>document.getElementById(id),grid=$("movies"),status=$("status"),video=$("video");
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let currentItems=[],requestId=0,activeItem=null;
+let currentItems=[],requestId=0,activeItem=null,currentSource="archive";
 const savedKey="gkMovieFavoritesV1",recentKey="gkMovieRecentV1";
 const readSaved=key=>{try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}};
 const save=(key,val)=>localStorage.setItem(key,JSON.stringify(val));
@@ -54,7 +78,7 @@ function render(items){
  items.forEach(item=>{
   const card=document.createElement("article");card.className="movie";
   const poster=document.createElement("div");poster.className="poster";
-  const img=document.createElement("img");img.loading="lazy";img.alt="Poster or archive thumbnail for "+item.title;img.src="https://archive.org/services/img/"+encodeURIComponent(item.identifier);
+  const img=document.createElement("img");img.loading="lazy";img.alt="Poster or archive thumbnail for "+item.title;img.src=item.posterUrl||("https://archive.org/services/img/"+encodeURIComponent(item.identifier));
   const fallback=document.createElement("div");fallback.className="fallback";fallback.hidden=true;fallback.textContent=item.title;
   img.addEventListener("error",()=>{img.hidden=true;fallback.hidden=false});
   const badge=document.createElement("span");badge.className="license";badge.textContent=item.licenseLabel;
@@ -90,6 +114,7 @@ async function metadata(id){
  return {identifier:id,title:normalize(md.title)||id,creator:normalize(md.creator||md.director),year:dateYear(md.year||md.date),runtime:md.runtime?String(md.runtime):"",licenseUrl:license,licenseLabel:label,sourceUrl:"https://archive.org/details/"+encodeURIComponent(id),streamUrl:"https://archive.org/download/"+encodeURIComponent(id)+"/"+name,description:normalize(md.description),subjects:md.subjects||[],mediatype:"movies"};
 }
 async function discover(query="",category=""){
+ if(currentSource==="commons")return discoverCommons(query,category);
  const id=++requestId,button=$("searchButton");button.disabled=true;button.textContent="SEARCHING…";
  $("sectionTitle").textContent=query?"MOVIE SEARCH RESULTS":"FEATURED OPEN-LICENSE FILMS";
  status.textContent="Searching the public catalog and checking each title's license and playable video file…";
@@ -115,6 +140,33 @@ async function discover(query="",category=""){
  }catch(e){if(id===requestId){grid.innerHTML='<div class="empty">The movie catalog could not be reached right now. Please try again in a moment.</div>';status.textContent="Catalog error: "+(e.message||"Network request failed.")}}
  finally{if(id===requestId){button.disabled=false;button.textContent="SEARCH MOVIES"}}
 }
+async function discoverCommons(query="",category=""){
+ const id=++requestId,button=$("searchButton");button.disabled=true;button.textContent="SEARCHING…";
+ $("sectionTitle").textContent=query?"WIKIMEDIA COMMONS RESULTS":"OPEN-LICENSE FILMS FROM WIKIMEDIA";
+ status.textContent="Searching Wikimedia Commons and checking each video's license metadata…";
+ grid.innerHTML='<div class="empty">Finding openly licensed video files…</div>';
+ try{
+  const search=((query||"").trim()+" filemime:video").trim();
+  const params=new URLSearchParams({action:"query",generator:"search",gsrsearch:search,gsrnamespace:"6",gsrlimit:"48",prop:"imageinfo",iiprop:"url|mime|extmetadata",iiurlwidth:"480",format:"json",origin:"*"});
+  const result=await timedFetch("https://commons.wikimedia.org/w/api.php?"+params.toString(),20000);
+  const pages=Object.values(result.query?.pages||{});
+  const found=pages.map(page=>{
+   const info=page.imageinfo?.[0],meta=info?.extmetadata||{},license=meta.LicenseShortName?.value||"",licenseUrl=meta.LicenseUrl?.value||"";
+   const eligible=/public domain|cc0|cc by(?:-|\s|$)|cc by-sa/i.test(license);
+   const mediaUrl=info?.url||"";
+   if(!info||!eligible||!/^video\//i.test(info.mime||"")||! /\.(mp4|webm|ogv)(?:$|\?)/i.test(mediaUrl))return null;
+   const title=(page.title||"").replace(/^File:/,"");
+   const artist=meta.Artist?.value||"",date=meta.DateTimeOriginal?.value||meta.DateTime?.value||"";
+   const year=(date.match(/(?:18|19|20)\d{2}/)||[])[0]||"";
+   return {identifier:page.pageid,title,creator:artist.replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim(),year,runtime:"",licenseUrl,licenseLabel:license,sourceUrl:"https://commons.wikimedia.org/wiki/"+encodeURIComponent(page.title).replace(/%3A/g,":"),streamUrl:mediaUrl,posterUrl:info.thumburl||"",subjects:page.title,mediatype:"video",source:"commons"};
+  }).filter(Boolean).filter(item=>categoryMatch(item,category));
+  if(id!==requestId)return;
+  currentItems=found;render(found);$("count").textContent=found.length+" playable videos";
+  status.textContent=found.length+" files matched a permitted license label on Wikimedia Commons. Review each source page for its exact terms.";
+  if(!found.length)status.textContent="No matching Commons videos were found. Try a broader search or switch sources.";
+ }catch(e){if(id===requestId){grid.innerHTML='<div class="empty">Wikimedia Commons could not be reached. Please try again.</div>';status.textContent="Commons catalog error: "+(e.message||"Network request failed.")}}
+ finally{if(id===requestId){button.disabled=false;button.textContent="SEARCH MOVIES"}}
+}
 async function openPlayer(item){
  const b=$("playerTitle");b.textContent=item.title;
  $("playerCredit").textContent="Creator: "+(item.creator||"Not listed")+" · "+item.licenseLabel;
@@ -128,6 +180,7 @@ function closePlayer(){video.pause();video.removeAttribute("src");video.load();$
 $("closePlayer").addEventListener("click",closePlayer);
 $("playerModal").addEventListener("click",e=>{if(e.target===$("playerModal"))closePlayer()});
 window.addEventListener("keydown",e=>{if(e.key==="Escape")closePlayer()});
+document.querySelectorAll("[data-source]").forEach(btn=>btn.addEventListener("click",()=>{currentSource=btn.dataset.source;document.querySelectorAll("[data-source]").forEach(b=>b.classList.toggle("active",b===btn));discover($("query").value.trim(),$("category").value)}));
 $("searchForm").addEventListener("submit",e=>{e.preventDefault();discover($("query").value.trim(),$("category").value)});
 $("category").addEventListener("change",()=>discover($("query").value.trim(),$("category").value));
 discover();
