@@ -111,7 +111,9 @@ function dateYear(v){const m=String(v||"").match(/(18|19|20)\d{2}/);return m?m[0
 function categoryMatch(item,category){
  if(!category)return true;
  const text=(normalize(item.subjects)+" "+normalize(item.title)).toLowerCase();
- if(category==="comedy")return /comedy|comed(y|ic)|funny|humor|humour|slapstick/.test(text);\n if(category==="serious")return /drama|dramatic|war|history|historical|tragedy|crime|serious/.test(text);\n if(category==="animation")return /cartoon|animation|animated/.test(text);
+ if(category==="comedy")return /comedy|comed(y|ic)|funny|humor|humour|slapstick/.test(text);
+ if(category==="serious")return /drama|dramatic|war|history|historical|tragedy|crime|serious/.test(text);
+ if(category==="animation")return /cartoon|animation|animated/.test(text);
  if(category==="documentary")return /documentary|document|educational|instructional/.test(text);
  if(category==="short")return /short film|short subject/.test(text);
  return !/cartoon|animation|documentary|short film/.test(text);
@@ -137,7 +139,17 @@ function renderCards(items,host){
   fav.addEventListener("click",()=>{const list=readSaved(savedKey),i=list.indexOf(item.identifier);if(i>=0)list.splice(i,1);else list.push(item.identifier);save(savedKey,list);refreshFav()});
   actions.append(play,fav);info.append(h,meta,creator,actions);card.append(poster,info);host.append(card);
  });
-}\nfunction render(items,searching=false){\n grid.replaceChildren();\n const recent=readSaved(recentKey).filter(x=>x&&typeof x===\"object\"&&x.title).slice(0,12);\n const comedy=items.filter(x=>categoryMatch(x,\"comedy\"));\n const serious=items.filter(x=>categoryMatch(x,\"serious\"));\n const animation=items.filter(x=>categoryMatch(x,\"animation\"));\n const docs=items.filter(x=>categoryMatch(x,\"documentary\"));\n const shelves=searching?[{title:\"SEARCH RESULTS\",sub:items.length+\" matches across connected catalogs\",items}]:[{title:\"POPULAR MOVIES\",sub:\"Popular open-catalog picks to get movie night started\",items:items.slice(0,18)},{title:\"CONTINUE WATCHING\",sub:\"Your recently played movies on this device\",items:recent},{title:\"COMEDY\",sub:\"Lighten the mood with funny films and shorts\",items:comedy},{title:\"DRAMA & SERIOUS\",sub:\"Stories, history, and more thoughtful films\",items:serious},{title:\"ANIMATION & CARTOONS\",sub:\"Animated features and classic cartoons\",items:animation},{title:\"DOCUMENTARIES\",sub:\"Real stories and educational films\",items:docs}];\n shelves.forEach(row=>{const section=document.createElement(\"section\");section.className=\"shelf\";const heading=document.createElement(\"h2\");heading.textContent=row.title;const sub=document.createElement(\"p\");sub.textContent=row.sub;const rail=document.createElement(\"div\");rail.className=\"grid\";section.append(heading,sub,rail);grid.append(section);renderCards(row.items,rail)});\n}
+}
+function render(items,searching=false){
+ grid.replaceChildren();
+ const recent=readSaved(recentKey).filter(x=>x&&typeof x===\"object\"&&x.title).slice(0,12);
+ const comedy=items.filter(x=>categoryMatch(x,\"comedy\"));
+ const serious=items.filter(x=>categoryMatch(x,\"serious\"));
+ const animation=items.filter(x=>categoryMatch(x,\"animation\"));
+ const docs=items.filter(x=>categoryMatch(x,\"documentary\"));
+ const shelves=searching?[{title:\"SEARCH RESULTS\",sub:items.length+\" matches across connected catalogs\",items}]:[{title:\"POPULAR MOVIES\",sub:\"Popular open-catalog picks to get movie night started\",items:items.slice(0,18)},{title:\"CONTINUE WATCHING\",sub:\"Your recently played movies on this device\",items:recent},{title:\"COMEDY\",sub:\"Lighten the mood with funny films and shorts\",items:comedy},{title:\"DRAMA & SERIOUS\",sub:\"Stories, history, and more thoughtful films\",items:serious},{title:\"ANIMATION & CARTOONS\",sub:\"Animated features and classic cartoons\",items:animation},{title:\"DOCUMENTARIES\",sub:\"Real stories and educational films\",items:docs}];
+ shelves.forEach(row=>{const section=document.createElement(\"section\");section.className=\"shelf\";const heading=document.createElement(\"h2\");heading.textContent=row.title;const sub=document.createElement(\"p\");sub.textContent=row.sub;const rail=document.createElement(\"div\");rail.className=\"grid\";section.append(heading,sub,rail);grid.append(section);renderCards(row.items,rail)});
+}
 async function timedFetch(url,ms=16000){
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),ms);
  try{const r=await fetch(url,{signal:controller.signal,headers:{Accept:"application/json"}});if(!r.ok)throw Error("Catalog returned HTTP "+r.status);return await r.json()}
@@ -265,7 +277,19 @@ window.addEventListener("keydown",e=>{if(e.key==="Escape")closePlayer()});
 document.querySelectorAll("[data-source]").forEach(btn=>btn.addEventListener("click",()=>{currentSource=btn.dataset.source;document.querySelectorAll("[data-source]").forEach(b=>b.classList.toggle("active",b===btn));discover($("query").value.trim(),$("category").value)}));
 $("searchForm").addEventListener("submit",e=>{e.preventDefault();discover($("query").value.trim(),$("category").value)});
 $("category").addEventListener("change",()=>discover($("query").value.trim(),$("category").value));
-async function discover(query="",category=""){\n const button=$(\"searchButton\");button.disabled=true;button.textContent=\"SEARCHING ALL…\";\n if(query||category){$(\"sectionTitle\").textContent=\"SEARCH RESULTS\";status.textContent=\"Searching all connected movie catalogs…\";}\n currentSource=\"archive\";await discoverSingle(query,category);const archiveItems=currentItems.slice();\n currentSource=\"commons\";await discoverSingle(query,category);const commonsItems=currentItems.slice();\n const merged=[...archiveItems,...commonsItems];const seen=new Set();currentItems=merged.filter(x=>{const k=x.sourceUrl||x.identifier;if(seen.has(k))return false;seen.add(k);return true;});\n currentSource=\"all\";render(currentItems,!!(query||category));$(\"count\").textContent=currentItems.length+\" movies · all catalogs\";\n if(!query&&!category){$(\"sectionTitle\").textContent=\"POPULAR MOVIES\";status.textContent=\"Showing movies from Internet Archive and Wikimedia Commons together. Your recent watches are saved on this device.\";}else status.textContent=currentItems.length+\" results across all connected catalogs.\n button.disabled=false;button.textContent=\"SEARCH EVERYTHING\";\n}\n$(\"searchButton\").textContent=\"SEARCH EVERYTHING\";\ndiscover();\n})();
+async function discover(query="",category=""){
+ const button=$(\"searchButton\");button.disabled=true;button.textContent=\"SEARCHING ALL…\";
+ if(query||category){$(\"sectionTitle\").textContent=\"SEARCH RESULTS\";status.textContent=\"Searching all connected movie catalogs…\";}
+ currentSource=\"archive\";await discoverSingle(query,category);const archiveItems=currentItems.slice();
+ currentSource=\"commons\";await discoverSingle(query,category);const commonsItems=currentItems.slice();
+ const merged=[...archiveItems,...commonsItems];const seen=new Set();currentItems=merged.filter(x=>{const k=x.sourceUrl||x.identifier;if(seen.has(k))return false;seen.add(k);return true;});
+ currentSource=\"all\";render(currentItems,!!(query||category));$(\"count\").textContent=currentItems.length+\" movies · all catalogs\";
+ if(!query&&!category){$(\"sectionTitle\").textContent=\"POPULAR MOVIES\";status.textContent=\"Showing movies from Internet Archive and Wikimedia Commons together. Your recent watches are saved on this device.\";}else status.textContent=currentItems.length+\" results across all connected catalogs.
+ button.disabled=false;button.textContent=\"SEARCH EVERYTHING\";
+}
+$(\"searchButton\").textContent=\"SEARCH EVERYTHING\";
+discover();
+})();
 </script>
 <script id="gk-online-site-nav">(()=>{const nav=document.createElement('nav');nav.className='online-site-nav';nav.setAttribute('aria-label','GermanKeiv sites');nav.innerHTML='<a href="../index.html">✦ ONLINE HUB</a><a href="music.html">♫ MUSIC LOUNGE</a><a href="movies.html">🎬 MOVIE LOUNGE</a><a href="https://germankeiv.github.io/imposter-party-edittion/">PARTY ARCADE</a><a href="https://germankeiv.github.io/single-player-games/">SOLO ARCADE</a>';const head=document.querySelector('.top,.topbar');if(head)head.append(nav);})();</script>
 </body></html>
