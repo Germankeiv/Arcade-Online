@@ -55,7 +55,7 @@ if(t==='bridges'){platform(start,floor,170,18);platform(start+245,floor-65,180,1
 // Alternate upper route platforms and collectible detours make each stretch broader.
 if(idx%2===0){platform(start+Math.floor(w*.35),Math.max(145,floor-165),110,16,'bonus');addCrystal(start+Math.floor(w*.35)+55,Math.max(115,floor-200))}
 if(idx%3===1){addMoving(start+Math.floor(w*.7),floor-70,82,70,1.1,n===1?'y':'x')}
-if(idx===2||idx===5||idx===8){platform(start+w-145,Math.max(150,floor-145),95,18,'checkpoint');world[world.length-1].checkpoint=true}
+if([1,3,5,7,9,11].includes(idx)){platform(start+w-145,Math.max(150,floor-145),95,18,'checkpoint');world[world.length-1].checkpoint=true}
 decor.push({x:start+100,y:floor-20,seed:idx});
 x+=w;
 });
@@ -69,7 +69,7 @@ function format(s){return Math.floor(s/60)+':'+(s%60).toFixed(1).padStart(4,'0')
 function updateStats(){const total=crystals.length,got=crystals.filter(c=>c.taken).length;$('time').textContent=format(elapsed);$('checkpoint').textContent=checkpoint+' / 6';$('crystals').textContent=got+' / '+total;$('totalCrystals').textContent=Object.values(records).reduce((a,b)=>a+b,0);$('progress').style.width=Math.min(100,player.x/worldWidth*100)+'%'}
 function jump(){if(started&&!paused&&!done&&player.grounded){player.vy=-620;player.grounded=false}}
 function hit(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
-function respawn(){falls++;$('falls').textContent=falls;const cp=world.filter(p=>p.checkpoint).slice(0,checkpoint).at(-1);player.x=cp?cp.x+20:55;player.y=cp?cp.y-player.h-3:430;player.vx=0;player.vy=0;camera=Math.max(0,player.x-250);say('Back to the last checkpoint. Keep going!')}
+function respawn(){falls++;$('falls').textContent=falls;const cp=world.filter(p=>p.checkpoint).sort((a,b)=>a.x-b.x).slice(0,checkpoint).at(-1);player.x=cp?cp.x+20:55;player.y=cp?cp.y-player.h-3:430;player.vx=0;player.vy=0;camera=Math.max(0,player.x-250);say('Back to the last checkpoint. Keep going!')}
 function say(t){$('status').textContent=t}
 function update(dt){if(!started||paused||done)return;elapsed+=dt;const direction=(keys.right?1:0)-(keys.left?1:0);player.vx=direction*270;const wasGrounded=player.grounded;player.vy+=1550*dt;const oldY=player.y;player.x+=player.vx*dt;player.x=Math.max(0,Math.min(worldWidth-20,player.x));player.y+=player.vy*dt;player.grounded=false;
 for(const p of world){if(p.type==='decor')continue;const prevBottom=oldY+player.h,nowBottom=player.y+player.h;if(player.vy>=0&&prevBottom<=p.y+8&&nowBottom>=p.y&&player.x+player.w>p.x&&player.x<p.x+p.w){player.y=p.y-player.h;player.vy=0;player.grounded=true;if(p.type==='ice'&&direction)player.x+=direction*30*dt;if(p.checkpoint&&!p.activated){p.activated=true;checkpoint++;say('Checkpoint '+checkpoint+' activated!')}if(p.type==='finish'){finishRun()}}}
