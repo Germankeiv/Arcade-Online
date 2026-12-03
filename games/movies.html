@@ -142,13 +142,13 @@ function renderCards(items,host){
 }
 function render(items,searching=false){
  grid.replaceChildren();
- const recent=readSaved(recentKey).filter(x=>x&&typeof x===\"object\"&&x.title).slice(0,12);
- const comedy=items.filter(x=>categoryMatch(x,\"comedy\"));
- const serious=items.filter(x=>categoryMatch(x,\"serious\"));
- const animation=items.filter(x=>categoryMatch(x,\"animation\"));
- const docs=items.filter(x=>categoryMatch(x,\"documentary\"));
- const shelves=searching?[{title:\"SEARCH RESULTS\",sub:items.length+\" matches across connected catalogs\",items}]:[{title:\"POPULAR MOVIES\",sub:\"Popular open-catalog picks to get movie night started\",items:items.slice(0,18)},{title:\"CONTINUE WATCHING\",sub:\"Your recently played movies on this device\",items:recent},{title:\"COMEDY\",sub:\"Lighten the mood with funny films and shorts\",items:comedy},{title:\"DRAMA & SERIOUS\",sub:\"Stories, history, and more thoughtful films\",items:serious},{title:\"ANIMATION & CARTOONS\",sub:\"Animated features and classic cartoons\",items:animation},{title:\"DOCUMENTARIES\",sub:\"Real stories and educational films\",items:docs}];
- shelves.forEach(row=>{const section=document.createElement(\"section\");section.className=\"shelf\";const heading=document.createElement(\"h2\");heading.textContent=row.title;const sub=document.createElement(\"p\");sub.textContent=row.sub;const rail=document.createElement(\"div\");rail.className=\"grid\";section.append(heading,sub,rail);grid.append(section);renderCards(row.items,rail)});
+ const recent=readSaved(recentKey).filter(x=>x&&typeof x==="object"&&x.title).slice(0,12);
+ const comedy=items.filter(x=>categoryMatch(x,"comedy"));
+ const serious=items.filter(x=>categoryMatch(x,"serious"));
+ const animation=items.filter(x=>categoryMatch(x,"animation"));
+ const docs=items.filter(x=>categoryMatch(x,"documentary"));
+ const shelves=searching?[{title:"SEARCH RESULTS",sub:items.length+" matches across connected catalogs",items}]:[{title:"POPULAR MOVIES",sub:"Popular open-catalog picks to get movie night started",items:items.slice(0,18)},{title:"CONTINUE WATCHING",sub:"Your recently played movies on this device",items:recent},{title:"COMEDY",sub:"Lighten the mood with funny films and shorts",items:comedy},{title:"DRAMA & SERIOUS",sub:"Stories, history, and more thoughtful films",items:serious},{title:"ANIMATION & CARTOONS",sub:"Animated features and classic cartoons",items:animation},{title:"DOCUMENTARIES",sub:"Real stories and educational films",items:docs}];
+ shelves.forEach(row=>{const section=document.createElement("section");section.className="shelf";const heading=document.createElement("h2");heading.textContent=row.title;const sub=document.createElement("p");sub.textContent=row.sub;const rail=document.createElement("div");rail.className="grid";section.append(heading,sub,rail);grid.append(section);renderCards(row.items,rail)});
 }
 async function timedFetch(url,ms=16000){
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),ms);
@@ -238,7 +238,7 @@ async function openPlayer(item){
   video.src=item.streamUrl;
   try{await video.play()}catch(e){status.textContent="Press play in the video controls to start this film."}
  }
- const recent=readSaved(recentKey).filter(x=>(typeof x===\"string\"?x:x.identifier)!==item.identifier);recent.unshift({...item,watchedAt:Date.now()});save(recentKey,recent.slice(0,30));
+ const recent=readSaved(recentKey).filter(x=>(typeof x==="string"?x:x.identifier)!==item.identifier);recent.unshift({...item,watchedAt:Date.now()});save(recentKey,recent.slice(0,30));
 }
 function closePlayer(){video.pause();video.removeAttribute("src");video.load();embedContainer.replaceChildren();embedContainer.classList.add("hidden");video.classList.remove("hidden");$("playerModal").classList.remove("open");document.body.style.overflow="";activeItem=null}
 function parseSupportedEmbed(raw){
@@ -278,16 +278,16 @@ document.querySelectorAll("[data-source]").forEach(btn=>btn.addEventListener("cl
 $("searchForm").addEventListener("submit",e=>{e.preventDefault();discover($("query").value.trim(),$("category").value)});
 $("category").addEventListener("change",()=>discover($("query").value.trim(),$("category").value));
 async function discover(query="",category=""){
- const button=$(\"searchButton\");button.disabled=true;button.textContent=\"SEARCHING ALL…\";
- if(query||category){$(\"sectionTitle\").textContent=\"SEARCH RESULTS\";status.textContent=\"Searching all connected movie catalogs…\";}
- currentSource=\"archive\";await discoverSingle(query,category);const archiveItems=currentItems.slice();
- currentSource=\"commons\";await discoverSingle(query,category);const commonsItems=currentItems.slice();
+ const button=$("searchButton");button.disabled=true;button.textContent="SEARCHING ALL…";
+ if(query||category){$("sectionTitle").textContent="SEARCH RESULTS";status.textContent="Searching all connected movie catalogs…";}
+ currentSource="archive";await discoverSingle(query,category);const archiveItems=currentItems.slice();
+ currentSource="commons";await discoverSingle(query,category);const commonsItems=currentItems.slice();
  const merged=[...archiveItems,...commonsItems];const seen=new Set();currentItems=merged.filter(x=>{const k=x.sourceUrl||x.identifier;if(seen.has(k))return false;seen.add(k);return true;});
- currentSource=\"all\";render(currentItems,!!(query||category));$(\"count\").textContent=currentItems.length+\" movies · all catalogs\";
- if(!query&&!category){$(\"sectionTitle\").textContent=\"POPULAR MOVIES\";status.textContent=\"Showing movies from Internet Archive and Wikimedia Commons together. Your recent watches are saved on this device.\";}else status.textContent=currentItems.length+\" results across all connected catalogs.
- button.disabled=false;button.textContent=\"SEARCH EVERYTHING\";
+ currentSource="all";render(currentItems,!!(query||category));$("count").textContent=currentItems.length+" movies · all catalogs";
+ if(!query&&!category){$("sectionTitle").textContent="POPULAR MOVIES";status.textContent="Showing movies from Internet Archive and Wikimedia Commons together. Your recent watches are saved on this device.";}else status.textContent=currentItems.length+" results across all connected catalogs.
+ button.disabled=false;button.textContent="SEARCH EVERYTHING";
 }
-$(\"searchButton\").textContent=\"SEARCH EVERYTHING\";
+$("searchButton").textContent="SEARCH EVERYTHING";
 discover();
 })();
 </script>
