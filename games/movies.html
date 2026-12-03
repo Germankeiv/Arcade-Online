@@ -170,6 +170,7 @@ async function metadata(id){
  return {identifier:id,title:normalize(md.title)||id,creator:normalize(md.creator||md.director),year:dateYear(md.year||md.date),runtime:md.runtime?String(md.runtime):"",licenseUrl:license,licenseLabel:label,sourceUrl:"https://archive.org/details/"+encodeURIComponent(id),streamUrl:"https://archive.org/download/"+encodeURIComponent(id)+"/"+name,description:normalize(md.description),subjects:md.subjects||[],mediatype:"movies"};
 }
 async function discoverSingle(query="",category=""){
+ if(currentSource==="commons")return discoverCommons(query,category);
  const id=++requestId,button=$("searchButton");button.disabled=true;button.textContent="SEARCHING…";
  $("sectionTitle").textContent=query?"MOVIE SEARCH RESULTS":"FEATURED OPEN-LICENSE FILMS";
  status.textContent="Searching the public catalog and checking each title's license and playable video file…";
@@ -181,14 +182,14 @@ async function discoverSingle(query="",category=""){
   const textPart=clean?' AND (title:('+clean+') OR creator:('+clean+') OR subject:('+clean+'))':"";
   const q="mediatype:movies AND "+rights+textPart;
   const params=new URLSearchParams({q,rows:query?"36":"48",page:"1",output:"json","sort[]":"downloads desc"});
-  ["identifier","title","creator","date","year","licenseurl","runtime","description","subject"].forEach(k=>params.append("fl[]",k));
+  ["identifier","title","creator","date","year","licenseurl","runtime","description","subject","downloads"].forEach(k=>params.append("fl[]",k));
   const result=await timedFetch("https://archive.org/advancedsearch.php?"+params.toString(),20000);
   const docs=result.response?.docs||[];
   const found=[];let cursor=0;
-  async function worker(){while(cursor<docs.length&&id===requestId){const d=docs[cursor++];try{const item=await metadata(d.identifier);if(item&&categoryMatch(item,category))found.push(item)}catch(e){}}}
+  async function worker(){while(cursor<docs.length&&id===requestId){const d=docs[cursor++];try{const item=await metadata(d.identifier);if(item&&categoryMatch(item,category)){item.downloads=Number(d.downloads||0);found.push(item)}}catch(e){}}}
   await Promise.all(Array.from({length:Math.min(6,docs.length)},worker));
   if(id!==requestId)return;
-  found.sort((a,b)=>String(a.title).localeCompare(String(b.title)));
+  found.sort((a,b)=>(b.downloads||0)-(a.downloads||0)||String(a.title).localeCompare(String(b.title)));
   currentItems=found;render(found,true);$("count").textContent=found.length+" playable films";
   status.textContent=found.length+" films found with an eligible catalog license label and an MP4 stream. Each title links back to its archive record.";
   if(!found.length)status.textContent="No eligible MP4 films matched that search. Try a different title or category.";
