@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d20"><title>Movie Lounge — GermanKeiv Online</title>
+<link rel="icon" href="../favicon.svg">
+<style>
+:root{color-scheme:dark;--bg:#090d20;--panel:#111a35;--line:#28365d;--muted:#aab8d9;--text:#f7f8ff;--cyan:#75e7f5;--violet:#9c83ff;--pink:#ff8fc8;--gold:#ffdc86}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0,#243b70 0,transparent 38%),radial-gradient(ellipse at 90% 20%,#472b68 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,Segoe UI,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer;border:1px solid #52628b;background:#202c50;color:white;border-radius:12px;padding:11px 15px;font-weight:800;transition:.2s}button:hover{transform:translateY(-2px);background:#2d3d69}button:disabled{opacity:.5;cursor:wait;transform:none}a{color:#bdefff}.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px clamp(14px,4vw,54px);background:#080e20df;border-bottom:1px solid #ffffff18;backdrop-filter:blur(16px)}.brand{font-size:14px;font-weight:1000;letter-spacing:.12em}.brand span{color:var(--cyan)}.nav{display:flex;gap:7px;flex-wrap:wrap}.nav a{font-size:10px;font-weight:900;letter-spacing:.06em;text-decoration:none;color:#eaf8ff;padding:9px 11px;border:1px solid #8bc7e044;border-radius:10px;background:#142447}.hero{padding:52px clamp(18px,6vw,80px) 34px;max-width:1440px;margin:auto}.eyebrow{color:var(--cyan);font-size:11px;font-weight:950;letter-spacing:.2em}.hero h1{font-size:clamp(38px,7vw,76px);line-height:.98;letter-spacing:-.055em;margin:13px 0;background:linear-gradient(100deg,#fff 15%,#9ceeff 52%,#c3a4ff 88%);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:660px;line-height:1.65;margin:0}.hero-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.chip{border:1px solid #8bb5ee44;background:#18274a;border-radius:99px;padding:7px 11px;color:#d5e6ff;font-size:11px;font-weight:800}.wrap{max-width:1440px;margin:auto;padding:0 clamp(14px,4vw,54px) 64px}.toolbar{display:grid;grid-template-columns:minmax(180px,1fr) 180px auto;gap:10px;padding:14px;background:#101a34d9;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 60px #0004}.toolbar input,.toolbar select{min-width:0;width:100%;padding:13px 14px;border-radius:11px;border:1px solid #3b4a70;background:#0b142b;color:white;outline:none}.toolbar input:focus,.toolbar select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #75e7f522}.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:32px 0 14px}.section-head h2{font-size:20px;margin:0;letter-spacing:-.02em}.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}.count{font-size:11px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.movie{overflow:hidden;border:1px solid #344365;background:linear-gradient(160deg,#192748,#10182e);border-radius:16px;min-width:0;box-shadow:0 12px 32px #0003;transition:.2s}.movie:hover{transform:translateY(-4px);border-color:#75e7f588;box-shadow:0 18px 40px #0006}.poster{height:230px;background:linear-gradient(140deg,#263a66,#10182e);position:relative;overflow:hidden}.poster img{width:100%;height:100%;object-fit:cover;display:block}.poster .fallback{position:absolute;inset:0;display:grid;place-items:center;padding:18px;text-align:center;font-weight:950;font-size:20px;letter-spacing:-.03em;background:radial-gradient(circle at 70% 20%,#8b70c9,#203a65 45%,#0c142a)}.poster .fallback[hidden]{display:none}.license{position:absolute;top:9px;left:9px;max-width:calc(100% - 18px);font-size:9px;font-weight:950;letter-spacing:.04em;padding:6px 8px;border-radius:99px;background:#061225dd;border:1px solid #8bdff077;color:#c9faff}.movie-info{padding:12px}.movie h3{font-size:14px;line-height:1.3;margin:0 0 6px}.meta{font-size:10px;color:#aebddd;line-height:1.5;min-height:30px}.creator{font-size:10px;color:#d3def5;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.movie-actions{display:flex;gap:7px;margin-top:12px}.movie-actions button{flex:1;padding:9px 7px;font-size:10px}.play{background:linear-gradient(110deg,#5264d9,#9b5ed0);border:0}.empty{grid-column:1/-1;text-align:center;padding:34px 18px;border:1px dashed #53658a;border-radius:16px;color:var(--muted);background:#101a34aa}.status{color:var(--muted);font-size:12px;min-height:20px;margin:14px 2px}.note{margin-top:26px;padding:15px 17px;border:1px solid #796e4b77;border-radius:14px;background:#302a1a66;color:#d7d0b8;font-size:11px;line-height:1.6}.note strong{color:#ffe2a1}.modal{position:fixed;z-index:100;inset:0;background:#030713ed;display:none;place-items:center;padding:16px}.modal.open{display:grid}.player-shell{width:min(1100px,100%);max-height:94vh;overflow:auto;background:#0e1730;border:1px solid #53648d;border-radius:20px;box-shadow:0 30px 100px #000b;padding:16px}.player-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.player-head h2{font-size:17px;margin:0}.player-shell video{width:100%;max-height:68vh;background:#000;border-radius:12px}.player-details{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:12px;line-height:1.5}.player-details a{color:#aeeaff}.close{background:#2a3150}.foot{text-align:center;padding:24px;color:#8392b6;font-size:10px;border-top:1px solid #ffffff16}.hidden{display:none!important}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:800px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.toolbar{grid-template-columns:1fr 150px}.toolbar button{grid-column:1/-1}.poster{height:210px}}@media(max-width:560px){.top{align-items:flex-start;flex-direction:column}.nav{width:100%}.nav a{flex:1;text-align:center;font-size:9px;padding:8px 5px}.hero{padding-top:35px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.poster{height:190px}.movie-info{padding:10px}.movie h3{font-size:13px}.toolbar{grid-template-columns:1fr}.toolbar button{grid-column:auto}.section-head h2{font-size:18px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">GERMANKEIV <span>ONLINE</span> · MOVIE LOUNGE</div><nav class="nav"><a href="../index.html">✦ HUB</a><a href="music.html">♫ MUSIC LOUNGE</a><a href="https://germankeiv.github.io/imposter-party-edittion/">PARTY ARCADE</a><a href="https://germankeiv.github.io/single-player-games/">SOLO ARCADE</a></nav></header>
+<section class="hero"><div class="eyebrow">YOUR NEXT MOVIE NIGHT STARTS HERE</div><h1>THE MOVIE<br>LOUNGE</h1><p>Explore classic films and independently released movies that are marked for reuse. Pick a title, open the player, and watch right here without leaving GermanKeiv.</p><div class="hero-meta"><span class="chip">🎬 IN-BROWSER PLAYER</span><span class="chip">✦ PUBLIC-DOMAIN & OPEN-LICENSE TITLES</span><span class="chip">♡ SAVE FAVORITES</span></div></section>
+<main class="wrap">
+<form class="toolbar" id="searchForm"><input id="query" maxlength="120" placeholder="Search movies, directors, or topics…" autocomplete="off"><select id="category"><option value="">All categories</option><option value="feature">Feature films</option><option value="animation">Animation & cartoons</option><option value="documentary">Documentaries</option><option value="short">Short films</option></select><button class="play" id="searchButton" type="submit">SEARCH MOVIES</button></form>
+<div class="section-head"><div><h2 id="sectionTitle">FEATURED OPEN-LICENSE FILMS</h2><p>Titles are discovered from Internet Archive's public catalog.</p></div><span class="count" id="count">Loading collection…</span></div>
+<div class="grid" id="movies"><div class="empty">Loading films with public-domain or open Creative Commons license labels…</div></div>
+<div class="status" id="status" role="status" aria-live="polite">Connecting to the Internet Archive catalog…</div>
+<div class="note"><strong>Rights & playback note:</strong> Movie Lounge only lists items whose uploaded catalog metadata identifies a public-domain or reuse-permitting Creative Commons license (CC0, CC BY, or CC BY-SA). Each title keeps its source and license links visible. Internet Archive notes that license information is supplied by uploaders and may not always be accurate, so GermanKeiv does not claim to independently certify every film's rights. If a rights holder flags a title, it can be removed from the catalog. Videos stream from their archive host; GermanKeiv does not copy or rehost the movie files. <a href="https://help.archive.org/help/movies-and-videos-a-basic-guide/" target="_blank" rel="noopener">How Internet Archive handles movie rights</a>.</div>
+</main>
+<div class="modal" id="playerModal" role="dialog" aria-modal="true" aria-labelledby="playerTitle"><div class="player-shell"><div class="player-head"><h2 id="playerTitle">Now playing</h2><button class="close" id="closePlayer" type="button">CLOSE ✕</button></div><video id="video" controls playsinline preload="metadata"></video><div class="player-details"><span id="playerCredit"></span><span><a id="sourceLink" href="#" target="_blank" rel="noopener">Original archive item ↗</a> · <a id="licenseLink" href="#" target="_blank" rel="noopener">License details ↗</a></span></div></div></div>
+<footer class="foot">GermanKeiv Movie Lounge · Open-license film discovery · <a href="mailto:germankeiv@gmail.com">SUPPORT</a></footer>
+<script>
+(()=> {
+const $=id=>document.getElementById(id),grid=$("movies"),status=$("status"),video=$("video");
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let currentItems=[],requestId=0,activeItem=null;
+const savedKey="gkMovieFavoritesV1",recentKey="gkMovieRecentV1";
+const readSaved=key=>{try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}};
+const save=(key,val)=>localStorage.setItem(key,JSON.stringify(val));
+function licenseType(url){
+ const u=String(url||"").toLowerCase();
+ if(u.includes("publicdomain")||u.includes("public-domain")||u.includes("/zero/"))return "Public domain / CC0";
+ if(u.includes("/licenses/by-sa/"))return "CC BY-SA";
+ if(u.includes("/licenses/by/"))return "CC BY";
+ return "";
+}
+function allowed(url){return !!licenseType(url)}
+function normalize(v){return Array.isArray(v)?v.join(", "):String(v||"")}
+function dateYear(v){const m=String(v||"").match(/(18|19|20)\d{2}/);return m?m[0]:""}
+function categoryMatch(item,category){
+ if(!category)return true;
+ const text=(normalize(item.subjects)+" "+normalize(item.title)).toLowerCase();
+ if(category==="animation")return /cartoon|animation|animated/.test(text);
+ if(category==="documentary")return /documentary|document|educational|instructional/.test(text);
+ if(category==="short")return /short film|short subject/.test(text);
+ return !/cartoon|animation|documentary|short film/.test(text);
+}
+function render(items){
+ grid.replaceChildren();
+ if(!items.length){grid.innerHTML='<div class="empty">No matching playable films were found. Try a broader search.</div>';return}
+ items.forEach(item=>{
+  const card=document.createElement("article");card.className="movie";
+  const poster=document.createElement("div");poster.className="poster";
+  const img=document.createElement("img");img.loading="lazy";img.alt="Poster or archive thumbnail for "+item.title;img.src="https://archive.org/services/img/"+encodeURIComponent(item.identifier);
+  const fallback=document.createElement("div");fallback.className="fallback";fallback.hidden=true;fallback.textContent=item.title;
+  img.addEventListener("error",()=>{img.hidden=true;fallback.hidden=false});
+  const badge=document.createElement("span");badge.className="license";badge.textContent=item.licenseLabel;
+  poster.append(img,fallback,badge);
+  const info=document.createElement("div");info.className="movie-info";
+  const h=document.createElement("h3");h.textContent=item.title;
+  const meta=document.createElement("div");meta.className="meta";meta.textContent=[item.year,item.runtime,item.mediatype==="movies"?"Film":"Video"].filter(Boolean).join(" · ");
+  const creator=document.createElement("div");creator.className="creator";creator.textContent=item.creator||"Creator not listed";
+  const actions=document.createElement("div");actions.className="movie-actions";
+  const play=document.createElement("button");play.className="play";play.textContent="▶ WATCH";play.addEventListener("click",()=>openPlayer(item));
+  const fav=document.createElement("button");const refreshFav=()=>{fav.textContent=readSaved(savedKey).includes(item.identifier)?"♥ SAVED":"♡ SAVE"};refreshFav();
+  fav.addEventListener("click",()=>{const list=readSaved(savedKey),i=list.indexOf(item.identifier);if(i>=0)list.splice(i,1);else list.push(item.identifier);save(savedKey,list);refreshFav()});
+  actions.append(play,fav);info.append(h,meta,creator,actions);card.append(poster,info);grid.append(card);
+ });
+}
+async function timedFetch(url,ms=16000){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),ms);
+ try{const r=await fetch(url,{signal:controller.signal,headers:{Accept:"application/json"}});if(!r.ok)throw Error("Catalog returned HTTP "+r.status);return await r.json()}
+ finally{clearTimeout(timer)}
+}
+async function metadata(id){
+ const p=await timedFetch("https://archive.org/metadata/"+encodeURIComponent(id));
+ const license=p.metadata?.licenseurl||p.metadata?.license_url||"";
+ const label=licenseType(license);if(!label)return null;
+ const files=(p.files||[]).filter(f=>/\.mp4$/i.test(f.name||"")&&(!f.source||f.source==="original"||f.source==="derivative")&&(!f.size||Number(f.size)<2500000000));
+ files.sort((a,b)=>{
+  const rank=f=>/512kb|low\.mp4/i.test(f.name)?0:/\.mp4$/i.test(f.name)?1:2;
+  return rank(a)-rank(b)||Number(a.size||0)-Number(b.size||0);
+ });
+ if(!files.length)return null;
+ const file=files[0],name=file.name.split("/").map(encodeURIComponent).join("/");
+ const md=p.metadata||{};
+ return {identifier:id,title:normalize(md.title)||id,creator:normalize(md.creator||md.director),year:dateYear(md.year||md.date),runtime:md.runtime?String(md.runtime):"",licenseUrl:license,licenseLabel:label,sourceUrl:"https://archive.org/details/"+encodeURIComponent(id),streamUrl:"https://archive.org/download/"+encodeURIComponent(id)+"/"+name,description:normalize(md.description),subjects:md.subjects||[],mediatype:"movies"};
+}
+async function discover(query="",category=""){
+ const id=++requestId,button=$("searchButton");button.disabled=true;button.textContent="SEARCHING…";
+ $("sectionTitle").textContent=query?"MOVIE SEARCH RESULTS":"FEATURED OPEN-LICENSE FILMS";
+ status.textContent="Searching the public catalog and checking each title's license and playable video file…";
+ grid.innerHTML='<div class="empty">Finding eligible movies…</div>';
+ try{
+  const terms=["licenseurl:*publicdomain*","licenseurl:*creativecommons.org/licenses/zero/*","licenseurl:*creativecommons.org/licenses/by/*","licenseurl:*creativecommons.org/licenses/by-sa/*"];
+  const rights="("+terms.join(" OR ")+")";
+  const clean=query.replace(/[+\-&|!(){}\[\]^"~*?:\\/]/g," ").replace(/\s+/g," ").trim();
+  const textPart=clean?' AND (title:('+clean+') OR creator:('+clean+') OR subject:('+clean+'))':"";
+  const q="mediatype:movies AND "+rights+textPart;
+  const params=new URLSearchParams({q,rows:query?"36":"48",page:"1",output:"json","sort[]":"downloads desc"});
+  ["identifier","title","creator","date","year","licenseurl","runtime","description","subject"].forEach(k=>params.append("fl[]",k));
+  const result=await timedFetch("https://archive.org/advancedsearch.php?"+params.toString(),20000);
+  const docs=result.response?.docs||[];
+  const found=[];let cursor=0;
+  async function worker(){while(cursor<docs.length&&id===requestId){const d=docs[cursor++];try{const item=await metadata(d.identifier);if(item&&categoryMatch(item,category))found.push(item)}catch(e){}}}
+  await Promise.all(Array.from({length:Math.min(6,docs.length)},worker));
+  if(id!==requestId)return;
+  found.sort((a,b)=>String(a.title).localeCompare(String(b.title)));
+  currentItems=found;render(found);$("count").textContent=found.length+" playable films";
+  status.textContent=found.length+" films found with an eligible catalog license label and an MP4 stream. Each title links back to its archive record.";
+  if(!found.length)status.textContent="No eligible MP4 films matched that search. Try a different title or category.";
+ }catch(e){if(id===requestId){grid.innerHTML='<div class="empty">The movie catalog could not be reached right now. Please try again in a moment.</div>';status.textContent="Catalog error: "+(e.message||"Network request failed.")}}
+ finally{if(id===requestId){button.disabled=false;button.textContent="SEARCH MOVIES"}}
+}
+async function openPlayer(item){
+ const b=$("playerTitle");b.textContent=item.title;
+ $("playerCredit").textContent="Creator: "+(item.creator||"Not listed")+" · "+item.licenseLabel;
+ $("sourceLink").href=item.sourceUrl;$("licenseLink").href=item.licenseUrl||item.sourceUrl;
+ $("playerModal").classList.add("open");document.body.style.overflow="hidden";
+ video.pause();video.removeAttribute("src");video.load();video.src=item.streamUrl;activeItem=item;
+ const recent=readSaved(recentKey).filter(x=>x!==item.identifier);recent.unshift(item.identifier);save(recentKey,recent.slice(0,30));
+ try{await video.play()}catch(e){status.textContent="Press play in the video controls to start this film."}
+}
+function closePlayer(){video.pause();video.removeAttribute("src");video.load();$("playerModal").classList.remove("open");document.body.style.overflow="";activeItem=null}
+$("closePlayer").addEventListener("click",closePlayer);
+$("playerModal").addEventListener("click",e=>{if(e.target===$("playerModal"))closePlayer()});
+window.addEventListener("keydown",e=>{if(e.key==="Escape")closePlayer()});
+$("searchForm").addEventListener("submit",e=>{e.preventDefault();discover($("query").value.trim(),$("category").value)});
+$("category").addEventListener("change",()=>discover($("query").value.trim(),$("category").value));
+discover();
+})();
+</script>
+<script id="gk-online-site-nav">(()=>{const nav=document.createElement('nav');nav.className='online-site-nav';nav.setAttribute('aria-label','GermanKeiv sites');nav.innerHTML='<a href="../index.html">✦ ONLINE HUB</a><a href="music.html">♫ MUSIC LOUNGE</a><a href="movies.html">🎬 MOVIE LOUNGE</a><a href="https://germankeiv.github.io/imposter-party-edittion/">PARTY ARCADE</a><a href="https://germankeiv.github.io/single-player-games/">SOLO ARCADE</a>';const head=document.querySelector('.top,.topbar');if(head)head.append(nav);})();</script>
+</body></html>
