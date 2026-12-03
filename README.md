@@ -1,2 +1,49 @@
-# Arcade-Online
-a short code made for germankeivs online mode (not copyrighted and not made for copyable use by public)
+# GermanKeiv Online
+
+A standalone GermanKeiv multiplayer hub. This repository is independent from Party Arcade and Solo Arcade.
+
+## Current milestone
+
+- Responsive floating-island hub with three interactive portals.
+- Keyboard movement (WASD / arrows), mobile direction controls, and portal interaction.
+- Room-code creation and joining backed by Supabase RPC functions (server-generated six-character codes).
+- Realtime player presence, movement updates, ready state, and shared game selection using Supabase Realtime.
+- Game lobby selections for Imposter, This or That, Charades, Most Likely To, Skyfall, and GermanKeiv Café.
+- The actual game modes are staged for later milestones; the portals and lobby currently act as previews.
+
+## Publish the website for free
+
+1. Open **Settings → Pages** in this repository.
+2. Choose **Deploy from a branch**, select **main** and **/ (root)**, then save.
+3. Your site will be published at `https://germankeiv.github.io/Arcade-Online/` after GitHub finishes deploying.
+
+## Enable online rooms (free-tier setup)
+
+The hub works as an offline preview before backend configuration. For real online rooms, create a free Supabase project at https://supabase.com/.
+
+1. In Supabase, open **SQL Editor → New query**.
+2. Paste and run the complete contents of [supabase/schema.sql](supabase/schema.sql).
+3. Open **Project Settings → API** and copy the Project URL and anon/public key.
+4. In `index.html`, replace:
+   - `YOUR_SUPABASE_PROJECT_URL`
+   - `YOUR_SUPABASE_ANON_KEY`
+5. Commit the change and reload the site.
+
+The anon key is intended for browser use. Never put a Supabase service-role key or database password in this website. The SQL uses server-side RPC functions to generate room codes and validate joins. Supabase Realtime Presence/Broadcast carries live player positions and lobby updates.
+
+## Important current limitations
+
+- The first milestone is a hub and room/lobby foundation, not the finished game collection.
+- Room codes are public-room codes in this first pass. The UI has not yet exposed private-room creation.
+- Realtime channels use room UUIDs; do not treat an invite code as an authentication credential.
+- Player movement is ephemeral; it is not saved as a permanent profile.
+- Supabase free-tier quotas and inactivity policies apply. GitHub Pages hosts only the static frontend; it does not provide WebSocket servers or private database credentials.
+- Add rate limits, room capacity enforcement, abuse controls, and robust host migration before a large public launch.
+
+## Planned game roadmap
+
+1. **Party Plaza:** full multiplayer rounds for Imposter, This or That, Charades, and Most Likely To.
+2. **Skyfall:** three original obstacle-course maps, checkpoints, races, and personal bests. Inspired by the broad high-altitude obstacle-course genre, not copied maps or assets.
+3. **GermanKeiv Café:** expanded menu, recipes, customers, kitchen and décor upgrades, staff, and unlockable locations.
+
+All artwork and mechanics should remain original GermanKeiv creations.
