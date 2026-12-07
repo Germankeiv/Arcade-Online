@@ -62,8 +62,8 @@ The game pages use the winter/Christmas visual treatment and link back to the On
 
 ### Important multiplayer note
 
-Room creation, joining, presence, movement, game selection, ready state, team settings, and coordinated game launch use Supabase Realtime. Room members are sent into the selected game together, including rooms with more than two human players.
+Room creation, joining, presence, movement in the hub, game selection, ready state, team settings, and coordinated game launch use Supabase Realtime. Room members are sent into the selected game together, including rooms with more than two human players.
 
-AI teammates can fill open team slots up to a custom team size of 30. In Skyfall, they appear alongside the player and periodically deliver team energy, helping unlock the relay objectives. They do not yet navigate the platform course independently.
+AI teammates can fill open team slots up to a custom team size of 30. In Skyfall, they appear alongside the player and periodically deliver team energy, helping unlock the relay objectives. The Skyfall room shares map selection, team energy, and relay activation progress through Supabase Realtime. AI teammates do not yet navigate the platform course independently, and each human's character movement remains local.
 
-The imported party games and the two new games still run their rounds and scores separately in each browser. True shared rounds, votes, roles, and scores require a realtime game-state integration for each game.
+The other game pages still run their rounds and scores separately in each browser. Shared rounds, votes, roles, and scores for those games require separate realtime game-state integrations.
