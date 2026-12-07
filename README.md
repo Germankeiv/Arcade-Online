@@ -9,9 +9,10 @@ A standalone GermanKeiv multiplayer hub. This repository is independent from Par
 - Room-code creation and joining backed by Supabase RPC functions (server-generated six-character codes).
 - Realtime player presence, movement updates, ready state, and shared game selection using Supabase Realtime.
 - Game lobby selections for Imposter, This or That, Charades, Most Likely To, Skyfall, and GermanKeiv Café.
-- The hub lobby supports Solo, Duos, Trios, and Squads, with optional AI roster-fillers for open team slots.
+- The hub lobby supports Solo, Duos, Trios, Squads, and Custom team sizes from 1 to 30, with optional AI roster-fillers for open team slots.
 - Starting a room game broadcasts the launch to every connected room member so the whole room opens the same game together.
-- AI roster-fillers currently appear as lobby teammates and are passed into the game URL; they are not yet autonomous opponents inside game rounds.
+- Skyfall now uses team-specific relay missions: Solo teams power three relays, Duos power three, Trios power four, Squads power five, and larger custom crews power up to six. Players collect crystal energy and activate checkpoints to unlock the summit.
+- AI teammates appear as in-game companions in Skyfall and provide timed team-energy supply drops that help power the relay objectives. They are not yet autonomous platform runners.
 
 ## Publish the website for free
 
@@ -63,6 +64,6 @@ The game pages use the winter/Christmas visual treatment and link back to the On
 
 Room creation, joining, presence, movement, game selection, ready state, team settings, and coordinated game launch use Supabase Realtime. Room members are sent into the selected game together, including rooms with more than two human players.
 
-AI teammates can fill the final open team slots in Solo, Duos, Trios, or Squads. They are lobby roster-fillers for now; they do not yet make independent decisions or take turns during gameplay.
+AI teammates can fill open team slots up to a custom team size of 30. In Skyfall, they appear alongside the player and periodically deliver team energy, helping unlock the relay objectives. They do not yet navigate the platform course independently.
 
 The imported party games and the two new games still run their rounds and scores separately in each browser. True shared rounds, votes, roles, and scores require a realtime game-state integration for each game.
