@@ -41,7 +41,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     }}).catch(() => {});
   }
   function apply(action) {
-    const el = findTarget(action.target);
+    const el = action.type === 'key' ? document : findTarget(action.target);
     if (!el) return;
     replaying = true;
     try {
@@ -52,8 +52,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
         if (action.checked !== undefined && 'checked' in el) el.checked = !!action.checked;
         el.dispatchEvent(new Event(action.eventType || 'input', { bubbles: true }));
       } else if (action.type === 'key') {
-        const target = action.target && action.target.id ? el : window;
-        target.dispatchEvent(new KeyboardEvent(action.eventType, {
+        el.dispatchEvent(new KeyboardEvent(action.eventType, {
           key: action.key, code: action.code, bubbles: true, cancelable: true
         }));
       } else if (action.type === 'canvas') {
