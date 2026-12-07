@@ -21,17 +21,22 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
   function identify(el) {
     if (!el || el === document || el === window) return null;
     if (el.id) return { id: el.id };
-    const attrs = ['data-choice','data-mode','data-map','data-key','data-dir','data-team','data-action'];
+    for (const attr of ['aria-label','placeholder','name','data-choice','data-mode','data-map','data-key','data-dir','data-team','data-action']) {
+      if (el.hasAttribute && el.hasAttribute(attr)) return { attr, value: el.getAttribute(attr), tag: el.tagName };
+    }
+    const attrs = [];
     for (const attr of attrs) {
       if (el.hasAttribute && el.hasAttribute(attr)) return { attr, value: el.getAttribute(attr), tag: el.tagName };
     }
-    return { tag: el.tagName, text: (el.textContent || '').trim().slice(0, 70) };
+    return { tag: el.tagName, text: (el.textContent || '').trim().slice(0, 70),
+      index: [...document.querySelectorAll(el.tagName)].indexOf(el) };
   }
   function findTarget(target) {
     if (!target) return null;
     if (target.id) return document.getElementById(target.id);
     if (target.attr) return [...document.querySelectorAll('[' + target.attr + ']')].find(el => el.getAttribute(target.attr) === target.value && (!target.tag || el.tagName === target.tag)) || null;
     if (target.tag && target.text) return [...document.querySelectorAll(target.tag)].find(el => (el.textContent || '').trim().slice(0,70) === target.text) || null;
+    if (target.tag && Number.isInteger(target.index)) return document.querySelectorAll(target.tag)[target.index] || null;
     return null;
   }
   function send(action) {
@@ -97,7 +102,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 
   document.addEventListener('click', event => {
     if (!event.isTrusted || replaying) return;
-    const el = event.target.closest('button,a,[role="button"]');
+    const el = event.target.closest('button,[role="button"]');
     if (!el || el.closest('#arcadeSettingsOverlay') || el.closest('#xmasMusicPopup') ||
         /settings|fullscreen|terms|music|lounge|home|backToHub/i.test((el.id || '') + ' ' + (el.textContent || '').slice(0,30))) return;
     send({ type: 'click', target: identify(el) });
