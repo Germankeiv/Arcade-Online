@@ -24,10 +24,6 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     for (const attr of ['aria-label','placeholder','name','data-choice','data-mode','data-map','data-key','data-dir','data-team','data-action']) {
       if (el.hasAttribute && el.hasAttribute(attr)) return { attr, value: el.getAttribute(attr), tag: el.tagName };
     }
-    const attrs = [];
-    for (const attr of attrs) {
-      if (el.hasAttribute && el.hasAttribute(attr)) return { attr, value: el.getAttribute(attr), tag: el.tagName };
-    }
     return { tag: el.tagName, text: (el.textContent || '').trim().slice(0, 70),
       index: [...document.querySelectorAll(el.tagName)].indexOf(el) };
   }
