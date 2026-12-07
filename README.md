@@ -9,7 +9,9 @@ A standalone GermanKeiv multiplayer hub. This repository is independent from Par
 - Room-code creation and joining backed by Supabase RPC functions (server-generated six-character codes).
 - Realtime player presence, movement updates, ready state, and shared game selection using Supabase Realtime.
 - Game lobby selections for Imposter, This or That, Charades, Most Likely To, Skyfall, and GermanKeiv Café.
-- The actual game modes are staged for later milestones; the portals and lobby currently act as previews.
+- The hub lobby supports Solo, Duos, Trios, and Squads, with optional AI roster-fillers for open team slots.
+- Starting a room game broadcasts the launch to every connected room member so the whole room opens the same game together.
+- AI roster-fillers currently appear as lobby teammates and are passed into the game URL; they are not yet autonomous opponents inside game rounds.
 
 ## Publish the website for free
 
@@ -59,4 +61,8 @@ The game pages use the winter/Christmas visual treatment and link back to the On
 
 ### Important multiplayer note
 
-The room creation, joining, presence, movement, game selection, and ready state use Supabase. The imported Party Arcade games and the two new games currently launch as their own playable pages, but their in-game rounds/scores are not yet synchronized between separate room members. That requires a separate realtime game-state integration for each game.
+Room creation, joining, presence, movement, game selection, ready state, team settings, and coordinated game launch use Supabase Realtime. Room members are sent into the selected game together, including rooms with more than two human players.
+
+AI teammates can fill the final open team slots in Solo, Duos, Trios, or Squads. They are lobby roster-fillers for now; they do not yet make independent decisions or take turns during gameplay.
+
+The imported party games and the two new games still run their rounds and scores separately in each browser. True shared rounds, votes, roles, and scores require a realtime game-state integration for each game.
