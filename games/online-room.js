@@ -10,6 +10,26 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
   const SUPABASE_URL = 'https://qwenwkjcucrndeyayihe.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_4MdR8d9yFHRsGU77dsTqhw_MuxPVfD6';
   const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // Render the same AI roster that the host selected in the lobby on every game page.
+  const aiNames = (params.get('aiNames') || '').split('|').map(x => x.trim()).filter(Boolean);
+  if (aiNames.length) {
+    const roster = document.createElement('aside');
+    roster.id = 'gkAiRoster';
+    roster.style.cssText = 'position:fixed;z-index:99989;right:12px;top:12px;width:min(220px,45vw);max-height:35vh;overflow:auto;padding:10px 12px;border:1px solid #a99aff88;border-radius:14px;background:#101735eF;color:#f3efff;font:700 12px system-ui;box-shadow:0 8px 28px #0007;pointer-events:none';
+    const heading = document.createElement('div');
+    heading.textContent = '🤖 AI TEAMMATES · ' + aiNames.length;
+    heading.style.cssText = 'font-weight:950;letter-spacing:.06em;margin-bottom:7px;color:#d8ccff';
+    roster.append(heading);
+    aiNames.forEach((name, index) => {
+      const item = document.createElement('div');
+      item.textContent = '● ' + name;
+      item.style.cssText = 'padding:4px 0;border-top:1px solid #ffffff18;color:#e8e2ff';
+      roster.append(item);
+    });
+    document.addEventListener('DOMContentLoaded', () => document.body.append(roster), { once:true });
+    if (document.readyState !== 'loading') document.body.append(roster);
+  }
   const page = location.pathname.split('/').pop().replace(/\.html?$/i, '');
   const channel = supabase.channel('gk-game:' + roomId + ':' + page, {
     config: { presence: { key: playerId }, broadcast: { self: false } }
