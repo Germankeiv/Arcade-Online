@@ -52,6 +52,10 @@ The anon key is intended for browser use. Never put a Supabase service-role key 
 All artwork and mechanics should remain original GermanKeiv creations.
 
 
+### Shared online game sessions
+
+The six activities in the online lobby load `games/online-room.js`. The bridge uses Supabase Broadcast for game actions and Presence for the live player count. It relays game controls between clients and uses a room-derived seed for matching random setup. The current implementation is a first shared-input layer, not a server-authoritative game engine: games should be tested with multiple browsers, and role secrecy, late-join state recovery, and high-frequency physics synchronization still need game-specific work. Skyfall also retains its existing team-energy and relay channel.
+
 ## Arcade content added
 
 The `games/` folder now contains the Party Arcade games (Imposter, Charades, Most Likely To, and This or That), the Audius + eligible Internet Archive Music Lounge, and two original games:
@@ -62,7 +66,7 @@ The game pages use the winter/Christmas visual treatment and link back to the On
 
 ### Important multiplayer note
 
-Room creation, joining, presence, movement in the hub, game selection, ready state, team settings, and coordinated game launch use Supabase Realtime. Room members are sent into the selected game together, including rooms with more than two human players.
+Room creation, joining, presence, movement in the hub, game selection, ready state, team settings, and coordinated game launch use Supabase Realtime. Room members are sent into the selected game together, including rooms with more than two human players. Each supported game page joins a room-and-game-specific Supabase Realtime channel; trusted player clicks, form choices, keyboard controls, and café canvas selections are relayed to the other connected clients. The launch URL carries the room UUID, host ID, and a shared random seed so clients enter the same selected game and begin from matching randomized setup.
 
 AI teammates can fill open team slots up to a custom team size of 30. In Skyfall, they appear alongside the player and periodically deliver team energy, helping unlock the relay objectives. The Skyfall room shares map selection, team energy, and relay activation progress through Supabase Realtime. AI teammates do not yet navigate the platform course independently, and each human's character movement remains local.
 
