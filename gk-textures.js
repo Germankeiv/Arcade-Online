@@ -8,7 +8,7 @@
   function tile(id){
     const c=document.createElement('canvas');c.width=c.height=SIZE;const g=c.getContext('2d');
     const family=Math.floor(id/20),v=id%20,step=5+(v%6)*2,a=.25+(v%5)*.075;
-    g.strokeStyle='rgba(255,255,255,'+a+')';g.fillStyle='rgba(255,255,255,'+(a*.7)+')';g.lineWidth=1+(v%3)*.45;
+    g.strokeStyle='rgba(218,178,96,'+a+')';g.fillStyle='rgba(255,248,226,'+(a*.78)+')';g.lineWidth=1+(v%3)*.45;
     if(family===0){for(let x=-32;x<64;x+=step){g.beginPath();g.moveTo(x,0);g.lineTo(x+32,32);g.stroke();}}
     else if(family===1){for(let y=3;y<32;y+=step)for(let x=3+(Math.floor(y/step)%2)*step/2;x<32;x+=step){g.beginPath();g.arc(x,y,1+(v%3),0,Math.PI*2);g.fill();}}
     else if(family===2){for(let p=0;p<32;p+=step){g.beginPath();g.moveTo(p,0);g.lineTo(p,32);g.moveTo(0,p);g.lineTo(32,p);g.stroke();}}
@@ -27,5 +27,5 @@
   function circle(ctx,id,x,y,r,alpha){paint(ctx,id,c=>{c.beginPath();c.arc(x,y,r,0,Math.PI*2);},{x:x-r,y:y-r,w:r*2,h:r*2},alpha);}
   function polygon(ctx,id,pts,alpha){if(!pts||pts.length<3)return;const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x=Math.min(...xs),y=Math.min(...ys);paint(ctx,id,c=>{c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)c.lineTo(pts[i][0],pts[i][1]);c.closePath();},{x,y,w:Math.max(...xs)-x,h:Math.max(...ys)-y},alpha);}
   function rounded(ctx,id,x,y,w,h,r,alpha){paint(ctx,id,c=>{c.beginPath();c.roundRect(x,y,w,h,r);},{x,y,w,h},alpha);}
-  window.GKTextures=Object.freeze({count:COUNT,rect,circle,polygon,rounded,version:'1.0.1'});
+  window.GKTextures=Object.freeze({count:COUNT,rect,circle,polygon,rounded,version:'1.1.0-pearl-gold'});
 })();
