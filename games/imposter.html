@@ -357,7 +357,7 @@ function makeClue(category,noun,baseHint,modifier,modifierHint){
  const twist=modifierHint?modifierHint.charAt(0).toLowerCase()+modifierHint.slice(1):"has a noticeable variation";
  return base+" This version is "+twist+".";
 }
-function makeBank(bases,modifiers,category){const out=[],seen=new Set();for(const [emoji,noun,baseHint] of bases){for(const [modifier,modifierHint] of modifiers){const word=modifier+" "+noun;if(seen.has(word.toLowerCase()))continue;seen.add(word.toLowerCase());out.push([emoji,word,makeClue(category,noun,baseHint,modifier,modifierHint)]);}}return out;}
+function makeBank(bases,modifiers,category){const out=[],seen=new Set();for(const [emoji,noun,baseHint] of bases){for(const [modifier,modifierHint] of modifiers){const word=modifier+" "+noun;if(seen.has(word.toLowerCase()))continue;seen.add(word.toLowerCase());const clueCategory=category==="Random"?(Object.keys(BASE_CLUES).find(key=>BASE_CLUES[key][noun])||"Everyday"):category;out.push([emoji,word,makeClue(clueCategory,noun,baseHint,modifier,modifierHint)]);}}return out;}
 const WORDS={
 Everyday:makeBank(BASES.Everyday,MODIFIERS.Everyday,"Everyday"),
 Food:makeBank(BASES.Food,MODIFIERS.Food,"Food"),
