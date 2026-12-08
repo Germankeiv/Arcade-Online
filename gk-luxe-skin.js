@@ -10,7 +10,7 @@ button:not([data-gk-skin="off"]),.btn,.primary,.secondary,.choice,.mode,.vote-ch
   transition:transform .2s ease,filter .2s ease,box-shadow .2s ease,border-color .2s ease!important;
 }
 button:not([data-gk-skin="off"]):not(:disabled),.btn,.primary{
-  background-image:linear-gradient(135deg,rgba(255,255,255,.98),rgba(248,241,224,.96) 48%,rgba(230,208,162,.96))!important;
+  background-image:repeating-linear-gradient(135deg,rgba(185,142,61,.055) 0 1px,transparent 1px 7px),linear-gradient(135deg,rgba(255,255,255,.99),rgba(248,241,224,.97) 48%,rgba(230,208,162,.97))!important;
   color:#272b36!important;
   text-shadow:0 1px rgba(255,255,255,.8);
 }
@@ -31,7 +31,7 @@ input:focus,select:focus,textarea:focus{border-color:#d6aa54!important;box-shado
 .panel,.card,.game-card,.tile,.menu-card,.modal,.modal-content,.result-box,.reveal-card,.shop-card,.upgrade-card,.food-card,.settings-panel,.lobby-panel,.game-panel,.game-container,.choice,.mode,.vote-choice,.player-input,.option{
   border-color:rgba(218,184,111,.42)!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 18px 48px rgba(0,0,0,.22),0 0 0 1px rgba(255,255,255,.025)!important;
-  background-image:linear-gradient(145deg,rgba(255,255,255,.075),rgba(238,218,177,.035) 42%,rgba(255,255,255,.015))!important;
+  background-image:repeating-linear-gradient(135deg,rgba(221,188,124,.035) 0 1px,transparent 1px 9px),linear-gradient(145deg,rgba(255,255,255,.075),rgba(238,218,177,.035) 42%,rgba(255,255,255,.015))!important;
 }
 h1,h2,h3,.title,.game-title,.brand,.logo{ text-shadow:0 1px 0 rgba(255,255,255,.08),0 5px 22px rgba(201,154,58,.12) }
 canvas{border-color:rgba(218,184,111,.55)!important;box-shadow:0 12px 34px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.12)!important}
