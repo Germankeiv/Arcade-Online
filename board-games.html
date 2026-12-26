@@ -189,10 +189,10 @@ function barricadeRender(){
    if(key===barricadeGoal)b.classList.add('castle');
    if(S.barriers.has(key))b.classList.add('wall');
    if(pieces.length)b.classList.add('occupied');
-   if(legal.has(key))b.classList.add('good');
+   const placeable=S.relocatingBarrier&&r<7&&key!==barricadeGoal&&!S.barriers.has(key)&&!occupied.has(key);if(legal.has(key)||placeable)b.classList.add('good');
    const symbols=pieces.map(x=>'<i class="bar-piece p'+x.player+'" title="Player '+(x.player+1)+' pawn '+(x.pawn+1)+'">●</i>').join('');
    b.innerHTML='<small>'+(key===barricadeGoal?'FINISH':(r+1)+'·'+(col+1))+'</small><strong>'+(S.barriers.has(key)?'🧱':symbols||'')+'</strong>';
-   b.disabled=!legal.has(key)||S.relocatingBarrier||S.over;
+   b.disabled=S.over||(S.relocatingBarrier?!placeable:!legal.has(key));
    b.onclick=()=>S.relocatingBarrier?barricadePlaceWall(key):barricadeChooseDestination(key);
   }else if(baseIndex>=0&&S.playerCount){
    const owner=S.playerBases.indexOf(baseIndex),count=owner>=0?S.pawns[owner].filter(x=>x<0).length:0;
